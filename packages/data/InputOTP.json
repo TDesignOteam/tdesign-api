@@ -40,6 +40,27 @@
     "field_desc_en": "Whether to disable all input cells"
   },
   {
+    "id": 1796196695,
+    "platform_framework": [
+      "Miniprogram",
+      "React(Mobile)",
+      "React(PC)",
+      "UniApp",
+      "Vue(Mobile)",
+      "Vue(PC)"
+    ],
+    "component": "InputOTP",
+    "field_category": "Props",
+    "field_name": "gap",
+    "field_type": [
+      "Number",
+      "String"
+    ],
+    "field_default_value": "8",
+    "field_desc_zh": "输入框之间的间距，默认单位为 px",
+    "field_desc_en": "The spacing between input cells, with the default unit being px"
+  },
+  {
     "id": 1795507022,
     "platform_framework": [
       "Miniprogram",

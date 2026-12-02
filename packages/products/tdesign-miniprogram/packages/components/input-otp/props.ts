@@ -16,6 +16,11 @@ const props: TdInputOTPProps = {
     type: Boolean,
     value: false,
   },
+  /** 输入框之间的间距，默认单位为 px */
+  gap: {
+    type: null,
+    value: 8,
+  },
   /** 对应原生 `inputMode`，控制移动端弹出的键盘类型 */
   inputMode: {
     type: String,

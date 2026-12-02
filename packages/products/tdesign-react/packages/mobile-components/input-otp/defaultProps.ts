@@ -7,6 +7,7 @@ import type { TdInputOTPProps } from './type';
 export const inputOTPDefaultProps: TdInputOTPProps = {
   autofocus: false,
   disabled: false,
+  gap: 8,
   inputMode: 'numeric',
   length: 6,
   mask: false,

@@ -8,6 +8,7 @@ name | type | default | description | required
 -- | -- | -- | -- | --
 autofocus | Boolean | false | Whether to auto focus the first input cell | N
 disabled | Boolean | false | Whether to disable all input cells | N
+gap | Number / String | 8 | The spacing between input cells, with the default unit being px | N
 length | Number | 6 | Total number of digits of the verification code, i.e., the number of input cells | N
 mask | Boolean / String | false | Whether to mask the real characters on display; the original value is not modified. Typescript: `boolean \| string` | N
 name | String | - | The name attribute for the element, typically used in form submissions | N

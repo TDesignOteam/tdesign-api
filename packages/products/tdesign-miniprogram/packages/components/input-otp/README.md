@@ -10,6 +10,7 @@ style | Object | - | 样式 | N
 custom-style | Object | - | 样式，一般用于开启虚拟化组件节点场景 | N
 autofocus | Boolean | false | 是否自动聚焦 | N
 disabled | Boolean | false | 是否禁用 | N
+gap | Number / String | 8 | 输入框之间的间距，默认单位为 px | N
 input-mode | String | numeric | 对应原生 `inputMode`，控制移动端弹出的键盘类型。可选项：numeric/text/decimal/tel/search/email/url | N
 length | Number | 6 | 验证码总位数，即输入格数量 | N
 mask | Boolean / String | false | 是否遮掩显示真实字符，不会修改原始值。TS 类型：`boolean \| string` | N

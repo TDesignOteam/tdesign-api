@@ -24,6 +24,14 @@ export interface TdInputOTPProps {
     value?: boolean;
   };
   /**
+   * 输入框之间的间距，默认单位为 px
+   * @default 8
+   */
+  gap?: {
+    type: null;
+    value?: number | string;
+  };
+  /**
    * 对应原生 `inputMode`，控制移动端弹出的键盘类型
    * @default numeric
    */

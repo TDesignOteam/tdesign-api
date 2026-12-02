@@ -11,6 +11,11 @@ export default {
   autofocus: Boolean,
   /** 是否禁用 */
   disabled: Boolean,
+  /** 输入框之间的间距，默认单位为 px */
+  gap: {
+    type: [Number, String] as PropType<TdInputOTPProps['gap']>,
+    default: 8 as TdInputOTPProps['gap'],
+  },
   /** 对应原生 `inputMode`，控制移动端弹出的键盘类型 */
   inputMode: {
     type: String as PropType<TdInputOTPProps['inputMode']>,

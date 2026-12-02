@@ -18,6 +18,11 @@ export interface TdInputOTPProps {
    */
   disabled?: boolean;
   /**
+   * 输入框之间的间距，默认单位为 px
+   * @default 8
+   */
+  gap?: number | string;
+  /**
    * 对应原生 `inputMode`，控制移动端弹出的键盘类型
    * @default numeric
    */
@@ -75,6 +80,11 @@ export interface TdInputOTPProps {
    * @default ''
    */
   defaultValue?: string;
+  /**
+   * 验证码的值
+   * @default ''
+   */
+  modelValue?: string;
   /**
    * 在输入、粘贴、剪切、删除时均会触发，返回变化后的新值
    */

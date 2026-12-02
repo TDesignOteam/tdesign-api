@@ -18,6 +18,11 @@ export interface TdInputOTPProps {
    */
   disabled?: boolean;
   /**
+   * 输入框之间的间距，默认单位为 px
+   * @default 8
+   */
+  gap?: number | string;
+  /**
    * 验证码总位数，即输入格数量
    * @default 6
    */

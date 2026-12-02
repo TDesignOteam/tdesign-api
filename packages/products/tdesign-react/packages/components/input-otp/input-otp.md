@@ -10,6 +10,7 @@ className | String | - | 类名 | N
 style | Object | - | 样式，TS 类型：`React.CSSProperties` | N
 autofocus | Boolean | false | 是否自动聚焦 | N
 disabled | Boolean | false | 是否禁用 | N
+gap | Number / String | 8 | 输入框之间的间距，默认单位为 px | N
 length | Number | 6 | 验证码总位数，即输入格数量 | N
 mask | Boolean / String | false | 是否遮掩显示真实字符，不会修改原始值。TS 类型：`boolean \| string` | N
 name | String | - | 元素的 name 属性，通常用于表单提交 | N
