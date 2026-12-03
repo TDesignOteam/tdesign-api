@@ -39,6 +39,7 @@ export interface TdProgressProps {
   };
   /**
    * 进度条状态
+   * @default ''
    */
   status?: {
     type: StringConstructor;

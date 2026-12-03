@@ -111,6 +111,7 @@
     "field_type": [
       "String"
     ],
+    "field_default_value": "''",
     "field_enum": [
       "success",
       "error",
