@@ -4,13 +4,13 @@
  * 该文件为脚本自动生成文件，请勿随意修改。如需修改请联系 PMC
  * */
 
-import { GlobalIconConfig } from 'tdesign-icons-vue-next';
-import { CalendarController } from '../calendar';
-import { ButtonProps } from '../button';
-import { FormErrorMessage } from '../form';
-import { ImageProps } from '../image';
-import { LoadingProps } from '../loading';
-import { MessageOptions } from '../message';
+import type { GlobalIconConfig } from 'tdesign-icons-vue-next';
+import type { CalendarController } from '../calendar';
+import type { ButtonProps } from '../button';
+import type { FormErrorMessage } from '../form';
+import type { ImageProps } from '../image';
+import type { LoadingProps } from '../loading';
+import type { MessageOptions } from '../message';
 import type { TNode, SizeEnum, AttachNode } from '../common';
 
 export interface TdConfigProviderProps {
@@ -102,6 +102,10 @@ export interface GlobalConfigProvider {
    * 输入框组件全局配置
    */
   input?: InputConfig;
+  /**
+   * 数字输入框全局配置，decreaseLabel 和 increaseLabel 分别设置步进按钮的可访问名称
+   */
+  inputNumber?: InputNumberConfig;
   /**
    * 列表组件全局配置
    */
@@ -383,14 +387,14 @@ export interface DatePickerConfig {
    */
   preMonth?: string;
   /**
+   * 【暂不支持，讨论确认中】预设快捷日期选择，示例：`{ '元旦': '2021-01-01', '昨天':  dayjs().subtract(1, 'day').format('YYYY-MM-DD'), '特定日期': () => ['2021-02-01'] }`
+   */
+  presets?: ConfigPresetDate;
+  /**
    * 语言配置，“上一年” 描述文本
    * @default ''
    */
   preYear?: string;
-  /**
-   * 【暂不支持，讨论确认中】预设快捷日期选择，示例：`{ '元旦': '2021-01-01', '昨天':  dayjs().subtract(1, 'day').format('YYYY-MM-DD'), '特定日期': () => ['2021-02-01'] }`
-   */
-  presets?: ConfigPresetDate;
   /**
    * 季度文本描述，默认值：['1 季度', '2 季度', '3 季度', '4 季度']
    */
@@ -1033,6 +1037,11 @@ export interface UploadConfigProgress {
 export type AnimationType = 'ripple' | 'expand' | 'fade';
 
 export type IconConfig = GlobalIconConfig;
+
+export interface InputNumberConfig {
+  decreaseLabel?: string;
+  increaseLabel?: string;
+}
 
 export interface ConfigPresetDate {
   [name: string]: DateConfigValue | (() => DateConfigValue);
