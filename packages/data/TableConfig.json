@@ -231,6 +231,20 @@
     "field_desc_zh": "语言配置，'全选' 描述文本"
   },
   {
+    "id": 1796399765,
+    "platform_framework": [
+      "Vue(PC)"
+    ],
+    "component": "TableConfig",
+    "field_category": "Props",
+    "field_name": "selectRowText",
+    "field_type": [
+      "String"
+    ],
+    "field_desc_zh": "语言配置，表格行选择控件的可访问名称，示例：选择第 {rowIndex} 行。rowIndex 从 1 开始",
+    "field_desc_en": "Accessible name for a table row selection control, for example: Select row {rowIndex}. The rowIndex starts at 1"
+  },
+  {
     "id": 1709288328,
     "platform_framework": [
       "Vue(PC)",
