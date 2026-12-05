@@ -102,6 +102,20 @@
     "field_desc_zh": "是否开启点击反馈"
   },
   {
+    "id": 1796479173,
+    "platform_framework": [
+      "Vue(Mobile)"
+    ],
+    "component": "Grid",
+    "field_category": "Props",
+    "field_name": "itemWidth",
+    "field_type": [
+      "Number"
+    ],
+    "field_desc_zh": "格子固定宽度，单位 px，须为有限正数。未传或为无效值时保持原布局；仅传 itemWidth 时根据容器可用宽度和 gutter 自动计算列数（至少一列）；显式传入正整数 column 时保持指定宽度和列数，放不下则横向滚动；column 为 0 时按 itemWidth 自动排列。剩余空间靠左留白，不拉伸格子。此模式不随列数改变图标和文字尺寸",
+    "field_desc_en": "Fixed item width in pixels; must be a finite positive number. Omitted or invalid values retain the existing layout. With itemWidth alone, calculate at least one column from the available container width and gutter. An explicitly supplied positive integer column preserves both width and column count, with horizontal scrolling on overflow; column=0 uses automatic columns. Items remain left aligned without stretching. Icon and text sizes do not change with the column count in this mode"
+  },
+  {
     "id": 3280,
     "platform_framework": [
       "Vue(Mobile)",
