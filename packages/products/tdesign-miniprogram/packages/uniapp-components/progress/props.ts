@@ -29,6 +29,7 @@ export default {
   /** 进度条状态 */
   status: {
     type: String,
+    default: '' as TdProgressProps['status'],
     validator(val: TdProgressProps['status']): boolean {
       if (!val) return true;
       return ['success', 'error', 'warning', 'active'].includes(val);
