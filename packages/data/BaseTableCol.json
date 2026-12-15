@@ -220,7 +220,7 @@
     "field_default_value": "undefined",
     "field_desc_zh": "表头内容超出时，是否显示省略号。优先级高于 `ellipsis`。<br/>值为 `true`，则超出省略的浮层默认显示表头全部内容；<br/>值类型为 `Function` 用于自定义超出省略浮层显示的表头内容；<br/>值类型为 `Object`，则自动透传属性到 Tooltip 组件，则自动透传属性到 Tooltip 组件，可用于调整浮层背景色和方向等特性。<br/> 同时透传 Tooltip 属性和自定义浮层内容，请使用 `{ props: { theme: 'light' }, content: () => 'something' }`",
     "field_desc_en": "ellipsis title content",
-    "custom_field_type": "boolean | TNode<BaseTableColParams<T>> | TooltipProps | { props: TooltipProps; content: TNode<BaseTableColParams<T>> }【interface BaseTableColParams<T> { col: BaseTableCol<T>; colIndex: number }】"
+    "custom_field_type": "boolean | TNode<BaseTableColParams<T>> | TooltipProps | { props: TooltipProps; content: TNode<BaseTableColParams<T>> }【interface BaseTableColParams<T extends TableRowData = TableRowData> { col: BaseTableCol<T>; colIndex: number }】"
   },
   {
     "id": 1751043513,
@@ -239,7 +239,7 @@
     "field_default_value": "undefinde",
     "field_desc_zh": "表头内容超出时，是否显示省略号。优先级高于 `ellipsis`。<br/>值为 `true`，则超出省略的浮层默认显示表头全部内容；<br/>值类型为 `Function` 用于自定义超出省略浮层显示的表头内容；<br/>值类型为 `Object`，则自动透传属性到 Popup 组件，可用于调整弹窗方向等特性。<br/> 同时透传 Popup 属性和自定义浮层内容，请使用 `{ props: { showOverlay: false }, content: () => 'something' }`",
     "field_desc_en": "ellipsis title content",
-    "custom_field_type": "boolean | TNode<BaseTableColParams<T>> | PopupProps | { props: PopupProps; content: TNode<BaseTableColParams<T>> }【interface BaseTableColParams<T> { col: BaseTableCol<T>; colIndex: number }】"
+    "custom_field_type": "boolean | TNode<BaseTableColParams<T>> | PopupProps | { props: PopupProps; content: TNode<BaseTableColParams<T>> }【interface BaseTableColParams<T extends TableRowData = TableRowData> { col: BaseTableCol<T>; colIndex: number }】"
   },
   {
     "id": 344,
@@ -513,6 +513,6 @@
     "field_default_value": "undefinde",
     "field_desc_zh": "表头内容超出时，是否显示省略号。优先级高于 `ellipsis`。<br/>值为 `true`，则超出省略的浮层默认显示表头全部内容；<br/>值类型为 `Function` 用于自定义超出省略浮层显示的表头内容；<br/>值类型为 `Object`，则自动透传属性到 Popup 组件，可用于调整弹窗方向等特性。<br/> 同时透传 Popup 属性和自定义浮层内容，请使用 `{ props: { showOverlay: false }, content: () => 'something' }`",
     "field_desc_en": "ellipsis title content",
-    "custom_field_type": "boolean | PopupProps | { props: PopupProps; content: string }【interface BaseTableColParams<T> { col: BaseTableCol<T>; colIndex: number }】"
+    "custom_field_type": "boolean | PopupProps | { props: PopupProps; content: string }【interface BaseTableColParams<T extends TableRowData = TableRowData> { col: BaseTableCol<T>; colIndex: number }】"
   }
 ]
