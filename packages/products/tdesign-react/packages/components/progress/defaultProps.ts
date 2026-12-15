@@ -9,6 +9,7 @@ export const progressDefaultProps: TdProgressProps = {
   label: true,
   percentage: 0,
   size: 'medium',
+  status: '',
   theme: 'line',
   trackColor: '',
 };
