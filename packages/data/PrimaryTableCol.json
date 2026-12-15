@@ -159,10 +159,10 @@
   {
     "id": 833,
     "platform_framework": [
-      "Vue(PC)",
+      "React(Mobile)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTableCol",
     "field_category": "Props",
@@ -177,7 +177,7 @@
     "custom_field_type": "boolean | SorterFun<T>【type SorterFun<T> = (a: T, b: T) => number】"
   },
   {
-    "id": 1797335543,
+    "id": 1797336757,
     "platform_framework": [
       "Miniprogram",
       "UniApp"
@@ -190,9 +190,9 @@
       "Function"
     ],
     "field_default_value": "false",
-    "field_desc_zh": "该列是否支持排序。值为 true 表示该列支持排序；值类型为函数，表示对本地数据 `data` 进行排序，返回值参考 [MDN Array.sort](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)。泛型 T 指表格数据类型",
+    "field_desc_zh": "该列是否支持排序",
     "field_desc_en": "sort configs",
-    "custom_field_type": "boolean | SorterFun<T>【type SorterFun<T> = (a: T, b: T) => number】"
+    "custom_field_type": "boolean"
   },
   {
     "id": 831,
@@ -200,27 +200,7 @@
       "Vue(PC)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
-    ],
-    "component": "PrimaryTableCol",
-    "field_category": "Props",
-    "field_name": "sortType",
-    "field_type": [
-      "String"
-    ],
-    "field_default_value": "all",
-    "field_enum": [
-      "desc",
-      "asc",
-      "all"
-    ],
-    "field_desc_zh": "当前列支持排序的方式，desc 表示当前列只能进行降序排列；asc 表示当前列只能进行升序排列；all 表示当前列既可升序排列，又可以降序排列",
-    "field_desc_en": "sort options",
-    "custom_field_type": "SortType【type SortType = 'desc' | 'asc' | 'all'】"
-  },
-  {
-    "id": 1797335542,
-    "platform_framework": [
+      "React(Mobile)",
       "Miniprogram",
       "UniApp"
     ],
