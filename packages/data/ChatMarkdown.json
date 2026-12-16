@@ -26,9 +26,9 @@
     "field_type": [
       "Object"
     ],
-    "field_default_value": "{ gfm: true, pedantic: false, breaks: true }",
+    "field_default_value": "{ gfm: true, pedantic: false, breaks: true, cjkFriendly: true }",
     "field_desc_zh": "Markdown 解析器基础配置",
-    "custom_field_type": "TdChatContentMDOptions 【interface TdChatContentMDOptions {gfm?: boolean; pedantic?: boolean; smartLists?: boolean; breaks?: boolean}】"
+    "custom_field_type": "TdChatContentMDOptions 【interface TdChatContentMDOptions {gfm?: boolean; pedantic?: boolean; smartLists?: boolean; breaks?: boolean; cjkFriendly?: boolean;}】"
   },
   {
     "id": 1778731794,
