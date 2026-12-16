@@ -192,7 +192,6 @@
   {
     "id": 1768838494,
     "platform_framework": [
-      "Vue(Mobile)",
       "React(Mobile)",
       "Miniprogram",
       "UniApp"
@@ -203,6 +202,18 @@
     "field_type": [],
     "field_desc_zh": "选中标签切换时触发",
     "event_input": "(context: { value: string | number })"
+  },
+  {
+    "id": 1796212073,
+    "platform_framework": [
+      "Vue(Mobile)"
+    ],
+    "component": "TabBar",
+    "field_category": "Events",
+    "field_name": "change",
+    "field_type": [],
+    "field_desc_zh": "选中标签切换时触发",
+    "event_input": "(value: string | number)"
   },
   {
     "id": 1711974384,
