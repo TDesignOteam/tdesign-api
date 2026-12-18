@@ -6,7 +6,7 @@
 
 import type { LoadingProps } from '../loading/index';
 import type { PopupProps } from '../popup/index';
-import type { ClassName } from '../common/common';
+import type { TNode, ClassName } from '../common/common';
 
 export interface TdBaseTableProps<T extends TableRowData = TableRowData> {
   /**
@@ -77,6 +77,14 @@ export interface TdBaseTableProps<T extends TableRowData = TableRowData> {
     value?: boolean;
   };
   /**
+   * 数据加载模式
+   * @default pull-refresh
+   */
+  loadingMode?: {
+    type: StringConstructor;
+    value?: 'pull-refresh' | 'pagination';
+  };
+  /**
    * 透传加载组件全部属性
    */
   loadingProps?: {
@@ -89,6 +97,20 @@ export interface TdBaseTableProps<T extends TableRowData = TableRowData> {
   maxHeight?: {
     type: null;
     value?: string | number;
+  };
+  /**
+   * 分页配置，值为空则不显示。具体 API 参考分页组件。当 `data` 数据长度超过分页大小时，会自动对本地数据 `data` 进行排序，如果不希望对于 `data` 进行排序，可以设置 `disableDataPage = true`
+   */
+  pagination?: {
+    type: ObjectConstructor;
+    value?: PaginationProps;
+  };
+  /**
+   * 行类名，泛型 T 指表格数据类型。`params.row` 表示行数据；`params.rowIndex` 表示行下标；`params.type=body`  表示类名作用于 `tbody` 中的元素；`params.type= tfoot` 表示类名作用于 `tfoot` 中的元素
+   */
+  rowClassName?: {
+    type: null;
+    value?: ClassName | ((params: RowClassNameParams<T>) => ClassName);
   };
   /**
    * 唯一标识一行数据的字段名，来源于 `data` 中的字段。如果是字段嵌套多层，可以设置形如 `item.a.id` 的方法
@@ -148,6 +170,18 @@ export interface TdBaseTableProps<T extends TableRowData = TableRowData> {
   };
 }
 
+/** 组件实例方法 */
+export interface BaseTableInstanceFunctions<T extends TableRowData = TableRowData> {
+  /**
+   * 全部重新渲染表格
+   */
+  refreshTable: {
+    type: undefined;
+    value?: () => void;
+    required?: boolean;
+  };
+}
+
 export interface BaseTableCol<T extends TableRowData = TableRowData> {
   /**
    * 列横向对齐方式
@@ -192,13 +226,66 @@ export interface BaseTableCol<T extends TableRowData = TableRowData> {
   width?: string | number;
 }
 
-export interface TdPrimaryTableProps {
+export interface TdPrimaryTableProps<T extends TableRowData = TableRowData> extends Omit<
+  TdBaseTableProps<T>,
+  'columns' | 'onCellClick'
+> {
+  /**
+   * 列配置，泛型 T 指表格数据类型
+   * @default []
+   */
+  columns?: {
+    type: ArrayConstructor;
+    value?: Array<PrimaryTableCol<T>>;
+  };
+  /**
+   * 列配置功能中，当前显示的列
+   */
+  displayColumns?: {
+    type: ArrayConstructor;
+    value?: CheckboxGroupValue;
+  };
+  /**
+   * 列配置功能中，当前显示的列，非受控属性
+   */
+  defaultDisplayColumns?: {
+    type: ArrayConstructor;
+    value?: CheckboxGroupValue;
+  };
   /**
    * 拖拽排序方式，值为 `row` 表示行拖拽排序，这种方式无法进行文本复制，慎用。值为`row-handler` 表示通过拖拽手柄进行行拖拽排序。值为 `col` 表示列顺序拖拽。值为 `row-handler-col` 表示同时支持行拖拽和列拖拽。⚠️`drag-col` 已废弃，请勿使用
    */
   dragSort?: {
     type: StringConstructor;
     value?: 'row' | 'row-handler' | 'col' | 'row-handler-col' | 'drag-col';
+  };
+  /**
+   * 拖拽排序扩展参数，具体参数见 [Sortable](https://github.com/SortableJS/Sortable)
+   */
+  dragSortOptions?: {
+    type: ObjectConstructor;
+    value?: SortableOptions;
+  };
+  /**
+   * 自定义过滤图标
+   */
+  filterIcon?: {
+    type: StringConstructor;
+    value?: string;
+  };
+  /**
+   * 过滤数据的值
+   */
+  filterValue?: {
+    type: ObjectConstructor;
+    value?: FilterValue;
+  };
+  /**
+   * 过滤数据的值，非受控属性
+   */
+  defaultFilterValue?: {
+    type: ObjectConstructor;
+    value?: FilterValue;
   };
   /**
    * 隐藏排序文本提示，支持全局配置 `GlobalConfigProvider`，默认全局配置值为 `false`
@@ -208,10 +295,48 @@ export interface TdPrimaryTableProps {
     value?: boolean;
   };
   /**
+   * 半选状态行。选中行请更为使用 `selectedRowKeys` 控制
+   */
+  indeterminateSelectedRowKeys?: {
+    type: ArrayConstructor;
+    value?: Array<string | number>;
+  };
+  /**
    * 是否支持多列排序
    * @default false
    */
   multipleSort?: {
+    type: BooleanConstructor;
+    value?: boolean;
+  };
+  /**
+   * 行选中功能，是否在分页时保留上一页选中结果不清空。分页场景下，会全选所有页数据，保留跨分页数据。值为 `false` 则表示全部选中操作停留在当前页，不跨分页。
+   * @default true
+   */
+  reserveSelectedRowOnPaginate?: {
+    type: BooleanConstructor;
+    value?: boolean;
+  };
+  /**
+   * 选中行。半选状态行请更为使用 `indeterminateSelectedRowKeys` 控制
+   * @default []
+   */
+  selectedRowKeys?: {
+    type: ArrayConstructor;
+    value?: Array<string | number>;
+  };
+  /**
+   * 选中行。半选状态行请更为使用 `indeterminateSelectedRowKeys` 控制，非受控属性
+   * @default []
+   */
+  defaultSelectedRowKeys?: {
+    type: ArrayConstructor;
+    value?: Array<string | number>;
+  };
+  /**
+   * 是否在点击整行时选中
+   */
+  selectOnRowClick?: {
     type: BooleanConstructor;
     value?: boolean;
   };
@@ -241,15 +366,52 @@ export interface TdPrimaryTableProps {
 
 export interface PrimaryTableCol {
   /**
-   * 该列是否支持排序。值为 true 表示该列支持排序；值类型为函数，表示对本地数据 `data` 进行排序，返回值参考 [MDN Array.sort](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)。泛型 T 指表格数据类型
+   * 该列是否支持排序
    * @default false
    */
-  sorter?: boolean | SorterFun<T>;
+  sorter?: boolean;
   /**
    * 当前列支持排序的方式，desc 表示当前列只能进行降序排列；asc 表示当前列只能进行升序排列；all 表示当前列既可升序排列，又可以降序排列
    * @default all
    */
   sortType?: SortType;
+}
+
+export interface PaginationProps {
+  current?: number;
+  defaultCurrent?: number;
+  disabled?: boolean;
+  foldedMaxPageBtn?: number;
+  maxPageBtn?: number;
+  pageEllipsisMode?: 'mid' | 'both-ends';
+  pageSize?: number;
+  defaultPageSize?: number;
+  pageSizeOptions?: Array<number | { label: string; value: number }>;
+  showFirstAndLastPageBtn?: boolean;
+  showJumper?: boolean;
+  showPageNumber?: boolean;
+  showPageSize?: boolean;
+  showPreviousAndNextBtn?: boolean;
+  size?: 'small' | 'medium';
+  theme?: 'default' | 'simple';
+  total?: number;
+  totalContent?: TNode;
+  onChange?: (pageInfo: PageInfo) => void;
+  onCurrentChange?: (current: number, pageInfo: PageInfo) => void;
+  onPageSizeChange?: (pageSize: number, pageInfo: PageInfo) => void;
+}
+
+export interface PageInfo {
+  current: number;
+  previous: number;
+  pageSize: number;
+}
+
+export interface RowClassNameParams<T> {
+  row: T;
+  rowIndex: number;
+  rowKey?: string;
+  type?: 'body' | 'foot';
 }
 
 export type TableRowspanAndColspanFunc<T extends TableRowData = TableRowData> = (
@@ -287,13 +449,13 @@ export interface BaseTableColParams<T> {
 
 export type DataType = TableRowData;
 
+export type FilterValue = { [key: string]: any };
+
 export type TableSort = SortInfo | Array<SortInfo>;
 
 export interface SortInfo {
   sortBy: string;
   descending: boolean;
 }
-
-export type SorterFun<T> = (a: T, b: T) => number;
 
 export type SortType = 'desc' | 'asc' | 'all';
