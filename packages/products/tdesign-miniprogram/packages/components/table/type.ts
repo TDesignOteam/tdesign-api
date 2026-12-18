@@ -6,7 +6,11 @@
 
 import type { LoadingProps } from '../loading/index';
 import type { PopupProps } from '../popup/index';
-import type { ClassName } from '../common/common';
+import type { CheckboxGroupValue } from '../checkbox-group/index';
+import type { SortableOptions } from 'sortablejs';
+import type { CheckboxProps } from '../checkbox/index';
+import type { RadioProps } from '../radio/index';
+import type { OptionData, ClassName } from '../common/common';
 
 export interface TdBaseTableProps<T extends TableRowData = TableRowData> {
   /**
@@ -77,6 +81,14 @@ export interface TdBaseTableProps<T extends TableRowData = TableRowData> {
     value?: boolean;
   };
   /**
+   * 数据加载模式
+   * @default pull-refresh
+   */
+  loadingMode?: {
+    type: StringConstructor;
+    value?: 'pull-refresh' | 'pagination';
+  };
+  /**
    * 透传加载组件全部属性
    */
   loadingProps?: {
@@ -89,6 +101,20 @@ export interface TdBaseTableProps<T extends TableRowData = TableRowData> {
   maxHeight?: {
     type: null;
     value?: string | number;
+  };
+  /**
+   * 分页配置，值为空则不显示。具体 API 参考分页组件。当 `data` 数据长度超过分页大小时，会自动对本地数据 `data` 进行排序，如果不希望对于 `data` 进行排序，可以设置 `disableDataPage = true`
+   */
+  pagination?: {
+    type: ObjectConstructor;
+    value?: PaginationProps;
+  };
+  /**
+   * 行类名，泛型 T 指表格数据类型。`params.row` 表示行数据；`params.rowIndex` 表示行下标；`params.type=body`  表示类名作用于 `tbody` 中的元素；`params.type= tfoot` 表示类名作用于 `tfoot` 中的元素
+   */
+  rowClassName?: {
+    type: null;
+    value?: ClassName | ((params: RowClassNameParams<T>) => ClassName);
   };
   /**
    * 唯一标识一行数据的字段名，来源于 `data` 中的字段。如果是字段嵌套多层，可以设置形如 `item.a.id` 的方法
@@ -148,6 +174,18 @@ export interface TdBaseTableProps<T extends TableRowData = TableRowData> {
   };
 }
 
+/** 组件实例方法 */
+export interface BaseTableInstanceFunctions<T extends TableRowData = TableRowData> {
+  /**
+   * 全部重新渲染表格
+   */
+  refreshTable: {
+    type: undefined;
+    value?: () => void;
+    required?: boolean;
+  };
+}
+
 export interface BaseTableCol<T extends TableRowData = TableRowData> {
   /**
    * 列横向对齐方式
@@ -187,18 +225,75 @@ export interface BaseTableCol<T extends TableRowData = TableRowData> {
    */
   minWidth?: string | number;
   /**
+   * 自定义表头或单元格，泛型 T 指表格数据类型
+   */
+  render?: (params: BaseTableRenderParams<T>) => any;
+  /**
    * 列宽，可以作为最小宽度使用。当列宽总和小于 `table` 元素时，浏览器根据宽度设置情况自动分配宽度；当列宽总和大于 `table` 元素，表现为定宽。可以同时调整 `table` 元素的宽度来达到自己想要的效果
    */
   width?: string | number;
 }
 
-export interface TdPrimaryTableProps {
+export interface TdPrimaryTableProps<T extends TableRowData = TableRowData> extends Omit<
+  TdBaseTableProps<T>,
+  'columns' | 'onCellClick'
+> {
+  /**
+   * 列配置，泛型 T 指表格数据类型
+   * @default []
+   */
+  columns?: {
+    type: ArrayConstructor;
+    value?: Array<PrimaryTableCol<T>>;
+  };
+  /**
+   * 列配置功能中，当前显示的列
+   */
+  displayColumns?: {
+    type: ArrayConstructor;
+    value?: CheckboxGroupValue;
+  };
+  /**
+   * 列配置功能中，当前显示的列，非受控属性
+   */
+  defaultDisplayColumns?: {
+    type: ArrayConstructor;
+    value?: CheckboxGroupValue;
+  };
   /**
    * 拖拽排序方式，值为 `row` 表示行拖拽排序，这种方式无法进行文本复制，慎用。值为`row-handler` 表示通过拖拽手柄进行行拖拽排序。值为 `col` 表示列顺序拖拽。值为 `row-handler-col` 表示同时支持行拖拽和列拖拽。⚠️`drag-col` 已废弃，请勿使用
    */
   dragSort?: {
     type: StringConstructor;
     value?: 'row' | 'row-handler' | 'col' | 'row-handler-col' | 'drag-col';
+  };
+  /**
+   * 拖拽排序扩展参数，具体参数见 [Sortable](https://github.com/SortableJS/Sortable)
+   */
+  dragSortOptions?: {
+    type: ObjectConstructor;
+    value?: SortableOptions;
+  };
+  /**
+   * 自定义过滤图标
+   */
+  filterIcon?: {
+    type: StringConstructor;
+    value?: string;
+  };
+  /**
+   * 过滤数据的值
+   */
+  filterValue?: {
+    type: ObjectConstructor;
+    value?: FilterValue;
+  };
+  /**
+   * 过滤数据的值，非受控属性
+   */
+  defaultFilterValue?: {
+    type: ObjectConstructor;
+    value?: FilterValue;
   };
   /**
    * 隐藏排序文本提示，支持全局配置 `GlobalConfigProvider`，默认全局配置值为 `false`
@@ -208,10 +303,48 @@ export interface TdPrimaryTableProps {
     value?: boolean;
   };
   /**
+   * 半选状态行。选中行请更为使用 `selectedRowKeys` 控制
+   */
+  indeterminateSelectedRowKeys?: {
+    type: ArrayConstructor;
+    value?: Array<string | number>;
+  };
+  /**
    * 是否支持多列排序
    * @default false
    */
   multipleSort?: {
+    type: BooleanConstructor;
+    value?: boolean;
+  };
+  /**
+   * 行选中功能，是否在分页时保留上一页选中结果不清空。分页场景下，会全选所有页数据，保留跨分页数据。值为 `false` 则表示全部选中操作停留在当前页，不跨分页。
+   * @default true
+   */
+  reserveSelectedRowOnPaginate?: {
+    type: BooleanConstructor;
+    value?: boolean;
+  };
+  /**
+   * 选中行。半选状态行请更为使用 `indeterminateSelectedRowKeys` 控制
+   * @default []
+   */
+  selectedRowKeys?: {
+    type: ArrayConstructor;
+    value?: Array<string | number>;
+  };
+  /**
+   * 选中行。半选状态行请更为使用 `indeterminateSelectedRowKeys` 控制，非受控属性
+   * @default []
+   */
+  defaultSelectedRowKeys?: {
+    type: ArrayConstructor;
+    value?: Array<string | number>;
+  };
+  /**
+   * 是否在点击整行时选中
+   */
+  selectOnRowClick?: {
     type: BooleanConstructor;
     value?: boolean;
   };
@@ -239,17 +372,125 @@ export interface TdPrimaryTableProps {
   };
 }
 
-export interface PrimaryTableCol {
+export interface PrimaryTableCol<T extends TableRowData = TableRowData> extends Omit<
+  BaseTableCol,
+  'cell' | 'title' | 'render' | 'children'
+> {
   /**
-   * 该列是否支持排序。值为 true 表示该列支持排序；值类型为函数，表示对本地数据 `data` 进行排序，返回值参考 [MDN Array.sort](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)。泛型 T 指表格数据类型
+   * 自定义单元格渲染。值类型为 Function 表示以函数形式渲染单元格。值类型为 string 表示使用插槽渲染，插槽名称为 cell 的值。默认使用 colKey 作为插槽名称。优先级高于 render。泛型 T 指表格数据类型
+   */
+  cell?: string | ((params: PrimaryTableCellParams<T>) => string);
+  /**
+   * 透传参数，`colKey` 值为 `row-select` 时，配置有效。具体定义参考 Checkbox 组件 和 Radio 组件。泛型 T 指表格数据类型
+   */
+  checkProps?: CheckProps<T>;
+  /**
+   * 渲染列所需字段，必须唯一。值为 `row-select` 表示当前列为行选中操作列。值为 `drag` 表示当前列为拖拽排序操作列。值为 `serial-number` 表示当前列为「序号」列
+   * @default ''
+   */
+  colKey?: string;
+  /**
+   * 是否禁用行选中，`colKey` 值为 `row-select` 时，配置有效
+   */
+  disabled?: (options: { row: T; rowIndex: number }) => boolean;
+  /**
+   * 过滤规则，支持多选(multiple)、单选(single)、输入框(input) 等三种形式。想要自定义过滤组件，可通过 `filter.component` 实现，自定义过滤组件需要包含参数 value 和事件 change。更多信息请查看当前页面中 `TableColumnFilter` 的详细文档
+   */
+  filter?: TableColumnFilter;
+  /**
+   * 自定义表头或单元格，泛型 T 指表格数据类型
+   */
+  render?: (params: PrimaryTableRenderParams<T>) => any;
+  /**
+   * 该列是否支持排序
    * @default false
    */
-  sorter?: boolean | SorterFun<T>;
+  sorter?: boolean;
   /**
    * 当前列支持排序的方式，desc 表示当前列只能进行降序排列；asc 表示当前列只能进行升序排列；all 表示当前列既可升序排列，又可以降序排列
    * @default all
    */
   sortType?: SortType;
+  /**
+   * 自定义表头渲染。值类型为 Function 表示以函数形式渲染表头。值类型为 string 表示使用插槽渲染，插槽名称为 title 的值。优先级高于 render
+   */
+  title?: string | ((params: { col: PrimaryTableCol; colIndex: number }) => any);
+  /**
+   * `colKey` 值为 `row-select` 时表示行选中列，有两种模式：单选和多选。 `type=single` 表示单选，`type=multiple` 表示多选
+   * @default single
+   */
+  type?: 'single' | 'multiple';
+}
+
+export interface TableColumnFilter {
+  /**
+   * 哪些事件触发后会进行过滤搜索（确认按钮无需配置，会默认触发搜索）。输入框组件示例：`confirmEvents: ['onEnter']`
+   */
+  confirmEvents?: string[];
+  /**
+   * 过滤项标题文本，显示在“过滤结果行”中的列标题描述。一般用于表头标题和过滤文本行中的列标题不一样的场景
+   * @default ''
+   */
+  label?: string;
+  /**
+   * 用于配置当前筛选器可选值有哪些，仅当 `filter.type` 等于 `single` 或 `multiple` 时有效
+   */
+  list?: Array<OptionData>;
+  /**
+   * 透传 Popup 组件全部属性到筛选器浮层
+   */
+  popupProps?: PopupProps;
+  /**
+   * 重置时设置的值，示例：'' 或 []
+   */
+  resetValue?: any;
+  /**
+   * 是否显示重置和确认。值为真，过滤事件（filter-change）会在确定时触发；值为假，则数据变化时会立即触发过滤事件
+   * @default false
+   */
+  showConfirmAndReset?: boolean;
+  /**
+   * 用于设置筛选器类型：单选按钮筛选器、复选框筛选器、输入框筛选器。更多复杂组件，请更为使用 `component` 自定义任意组件
+   * @default ''
+   */
+  type?: FilterType;
+}
+
+export interface PaginationProps {
+  current?: number;
+  defaultCurrent?: number;
+  disabled?: boolean;
+  foldedMaxPageBtn?: number;
+  maxPageBtn?: number;
+  pageEllipsisMode?: 'mid' | 'both-ends';
+  pageSize?: number;
+  defaultPageSize?: number;
+  pageSizeOptions?: Array<number | { label: string; value: number }>;
+  showFirstAndLastPageBtn?: boolean;
+  showJumper?: boolean;
+  showPageNumber?: boolean;
+  showPageSize?: boolean;
+  showPreviousAndNextBtn?: boolean;
+  size?: 'small' | 'medium';
+  theme?: 'default' | 'simple';
+  total?: number;
+  totalContent?: string;
+  onChange?: (pageInfo: PageInfo) => void;
+  onCurrentChange?: (current: number, pageInfo: PageInfo) => void;
+  onPageSizeChange?: (pageSize: number, pageInfo: PageInfo) => void;
+}
+
+export interface PageInfo {
+  current: number;
+  previous: number;
+  pageSize: number;
+}
+
+export interface RowClassNameParams<T> {
+  row: T;
+  rowIndex: number;
+  rowKey?: string;
+  type?: 'body' | 'foot';
 }
 
 export type TableRowspanAndColspanFunc<T extends TableRowData = TableRowData> = (
@@ -285,7 +526,15 @@ export interface BaseTableColParams<T> {
   colIndex: number;
 }
 
+export interface BaseTableRenderParams<T> extends BaseTableCellParams<T> {
+  type: RenderType;
+}
+
+export type RenderType = 'cell' | 'title';
+
 export type DataType = TableRowData;
+
+export type FilterValue = { [key: string]: any };
 
 export type TableSort = SortInfo | Array<SortInfo>;
 
@@ -294,6 +543,20 @@ export interface SortInfo {
   descending: boolean;
 }
 
-export type SorterFun<T> = (a: T, b: T) => number;
+export interface PrimaryTableCellParams<T> {
+  row: T;
+  rowIndex: number;
+  col: PrimaryTableCol<T>;
+  colIndex: number;
+}
+
+export type CheckProps<T> =
+  CheckboxProps | RadioProps | ((options: { row: T; rowIndex: number }) => CheckboxProps | RadioProps);
+
+export interface PrimaryTableRenderParams<T> extends PrimaryTableCellParams<T> {
+  type: RenderType;
+}
 
 export type SortType = 'desc' | 'asc' | 'all';
+
+export type FilterType = 'input' | 'single' | 'multiple';

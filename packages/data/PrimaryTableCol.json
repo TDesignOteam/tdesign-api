@@ -2,8 +2,8 @@
   {
     "id": 993,
     "platform_framework": [
-      "Vue(PC)",
-      "Vue(Mobile)"
+      "Vue(Mobile)",
+      "Vue(PC)"
     ],
     "component": "PrimaryTableCol",
     "field_category": "Props",
@@ -34,12 +34,31 @@
     "custom_field_type": "string | TNode<PrimaryTableCellParams<T>>【interface PrimaryTableCellParams<T> { row: T; rowIndex: number; col: PrimaryTableCol<T>; colIndex: number }】"
   },
   {
+    "id": 1797852292,
+    "platform_framework": [
+      "Miniprogram",
+      "UniApp"
+    ],
+    "component": "PrimaryTableCol",
+    "field_category": "Props",
+    "field_name": "cell",
+    "field_type": [
+      "String",
+      "Function"
+    ],
+    "field_desc_zh": "自定义单元格渲染。值类型为 Function 表示以函数形式渲染单元格。值类型为 string 表示使用插槽渲染，插槽名称为 cell 的值。默认使用 colKey 作为插槽名称。优先级高于 render。泛型 T 指表格数据类型",
+    "field_desc_en": "to render table cell",
+    "custom_field_type": "string | ((params: PrimaryTableCellParams<T>) => string)【interface PrimaryTableCellParams<T> { row: T; rowIndex: number; col: PrimaryTableCol<T>; colIndex: number }】"
+  },
+  {
     "id": 347,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTableCol",
     "field_category": "Props",
@@ -73,10 +92,12 @@
   {
     "id": 2391,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTableCol",
     "field_category": "Props",
@@ -90,10 +111,12 @@
   {
     "id": 348,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTableCol",
     "field_category": "Props",
@@ -123,10 +146,12 @@
   {
     "id": 828,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTableCol",
     "field_category": "Props",
@@ -141,10 +166,10 @@
   {
     "id": 995,
     "platform_framework": [
-      "Vue(PC)",
+      "React(Mobile)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTableCol",
     "field_category": "Props",
@@ -155,6 +180,22 @@
     "field_desc_zh": "自定义表头或单元格，泛型 T 指表格数据类型",
     "field_desc_en": "to render cell or head",
     "custom_field_type": "TNode<PrimaryTableRenderParams<T>>【interface PrimaryTableRenderParams<T> extends PrimaryTableCellParams<T> { type: RenderType }】"
+  },
+  {
+    "id": 1797850085,
+    "platform_framework": [
+      "Miniprogram",
+      "UniApp"
+    ],
+    "component": "PrimaryTableCol",
+    "field_category": "Props",
+    "field_name": "render",
+    "field_type": [
+      "Function"
+    ],
+    "field_desc_zh": "自定义表头或单元格，泛型 T 指表格数据类型",
+    "field_desc_en": "to render cell or head",
+    "custom_field_type": "(params: PrimaryTableRenderParams<T>) => any 【interface PrimaryTableRenderParams<T> extends PrimaryTableCellParams<T> { type: RenderType }】"
   },
   {
     "id": 833,
@@ -223,10 +264,10 @@
   {
     "id": 994,
     "platform_framework": [
-      "Vue(PC)",
+      "React(Mobile)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTableCol",
     "field_category": "Props",
@@ -240,12 +281,31 @@
     "custom_field_type": "string | TNode<{ col: PrimaryTableCol; colIndex: number }>"
   },
   {
+    "id": 1797850781,
+    "platform_framework": [
+      "Miniprogram",
+      "UniApp"
+    ],
+    "component": "PrimaryTableCol",
+    "field_category": "Props",
+    "field_name": "title",
+    "field_type": [
+      "String",
+      "Function"
+    ],
+    "field_desc_zh": "自定义表头渲染。值类型为 Function 表示以函数形式渲染表头。值类型为 string 表示使用插槽渲染，插槽名称为 title 的值。优先级高于 render",
+    "field_desc_en": "to render table head",
+    "custom_field_type": "string | ((params: { col: PrimaryTableCol; colIndex: number }) => any)"
+  },
+  {
     "id": 592,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTableCol",
     "field_category": "Props",
@@ -264,10 +324,12 @@
   {
     "id": 991,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTableCol",
     "field_category": "Extends",
@@ -277,10 +339,12 @@
   {
     "id": 814,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTableCol",
     "field_category": "<T>",

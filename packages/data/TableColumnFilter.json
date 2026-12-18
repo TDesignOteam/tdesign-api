@@ -55,10 +55,12 @@
   {
     "id": 2730,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "TableColumnFilter",
     "field_category": "Props",
@@ -72,10 +74,10 @@
   {
     "id": 1693805055,
     "platform_framework": [
-      "Vue(PC)",
+      "React(Mobile)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "TableColumnFilter",
     "field_category": "Props",
@@ -89,12 +91,30 @@
     "custom_field_type": "string | TNode"
   },
   {
+    "id": 1797850645,
+    "platform_framework": [
+      "Miniprogram",
+      "UniApp"
+    ],
+    "component": "TableColumnFilter",
+    "field_category": "Props",
+    "field_name": "label",
+    "field_type": [
+      "String"
+    ],
+    "field_desc_zh": "过滤项标题文本，显示在“过滤结果行”中的列标题描述。一般用于表头标题和过滤文本行中的列标题不一样的场景",
+    "field_desc_en": "filter column title text, used to be showed in filter row",
+    "custom_field_type": "string"
+  },
+  {
     "id": 2058,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "TableColumnFilter",
     "field_category": "Props",
@@ -125,10 +145,12 @@
   {
     "id": 3208,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "TableColumnFilter",
     "field_category": "Props",
@@ -142,10 +164,10 @@
   {
     "id": 2059,
     "platform_framework": [
-      "Vue(PC)",
+      "React(Mobile)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "TableColumnFilter",
     "field_category": "Props",
@@ -159,10 +181,12 @@
   {
     "id": 2062,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "TableColumnFilter",
     "field_category": "Props",
@@ -174,10 +198,12 @@
   {
     "id": 2061,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "TableColumnFilter",
     "field_category": "Props",
@@ -191,10 +217,10 @@
   {
     "id": 1690445626,
     "platform_framework": [
-      "Vue(PC)",
+      "React(Mobile)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "TableColumnFilter",
     "field_category": "Props",
@@ -209,10 +235,12 @@
   {
     "id": 2057,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "TableColumnFilter",
     "field_category": "Props",
