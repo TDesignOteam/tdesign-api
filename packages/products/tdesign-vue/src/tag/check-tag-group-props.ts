@@ -4,9 +4,8 @@
  * 该文件为脚本自动生成文件，请勿随意修改。如需修改请联系 PMC
  * */
 
-import { TdCheckTagGroupProps } from '../tag/type';
-import { PropType } from 'vue';
-
+import type { PropType } from 'vue';
+import type { TdCheckTagGroupProps } from './type';
 export default {
   /** 透传标签选中态属性 */
   checkedProps: {
@@ -25,13 +24,13 @@ export default {
   /** 选中标签值 */
   value: {
     type: Array as PropType<TdCheckTagGroupProps['value']>,
-    default: (): TdCheckTagGroupProps['value'] => [],
+    default: undefined,
   },
   /** 选中标签值，非受控属性 */
   defaultValue: {
     type: Array as PropType<TdCheckTagGroupProps['defaultValue']>,
     default: (): TdCheckTagGroupProps['defaultValue'] => [],
   },
-  /** null */
+  /** undefined */
   onChange: Function as PropType<TdCheckTagGroupProps['onChange']>,
 };

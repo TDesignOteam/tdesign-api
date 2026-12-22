@@ -4,16 +4,15 @@
  * 该文件为脚本自动生成文件，请勿随意修改。如需修改请联系 PMC
  * */
 
-import { TdSelectInputProps } from './type';
-import { PropType } from 'vue';
-
+import type { PropType } from 'vue';
+import type { TdSelectInputProps } from './type';
 export default {
   /** 是否允许输入 */
   allowInput: Boolean,
-  /** 宽度随内容自适应 */
-  autoWidth: Boolean,
   /** 自动聚焦 */
   autofocus: Boolean,
+  /** 宽度随内容自适应 */
+  autoWidth: Boolean,
   /** 无边框模式 */
   borderless: Boolean,
   /** 是否可清空 */
@@ -34,6 +33,7 @@ export default {
   /** 输入框的值 */
   inputValue: {
     type: [String, Number] as PropType<TdSelectInputProps['inputValue']>,
+    default: undefined,
   },
   /** 输入框的值，非受控属性 */
   defaultInputValue: {
@@ -70,7 +70,10 @@ export default {
     type: Object as PropType<TdSelectInputProps['popupProps']>,
   },
   /** 是否显示下拉框 */
-  popupVisible: Boolean,
+  popupVisible: {
+    type: Boolean,
+    default: undefined,
+  },
   /** 是否显示下拉框，非受控属性 */
   defaultPopupVisible: Boolean,
   /** 组件前置图标 */

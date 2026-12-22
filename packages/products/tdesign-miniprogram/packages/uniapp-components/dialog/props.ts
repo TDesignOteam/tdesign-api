@@ -61,7 +61,7 @@ export default {
   usingCustomNavbar: Boolean,
   /** 控制对话框是否显示 */
   visible: Boolean,
-  /** 对话框层级，Web 侧样式默认为 2500，移动端样式默认 2500，小程序样式默认为 11500 */
+  /** 对话框层级，Web 侧样式默认为 2500，移动端样式默认 1500，小程序样式默认为 11500 */
   zIndex: {
     type: Number,
     default: 11500,

@@ -16,22 +16,6 @@
     "field_desc_en": "make nodes can be highlight"
   },
   {
-    "id": 537,
-    "platform_framework": [
-      "Vue(PC)",
-      "React(PC)"
-    ],
-    "component": "Tree",
-    "field_category": "Props",
-    "field_name": "activeMultiple",
-    "field_type": [
-      "Boolean"
-    ],
-    "field_default_value": "false",
-    "field_desc_zh": "是否允许多个节点同时高亮",
-    "test_description": "{\"PC\":{\"wrapper\":\"getTreeDefaultMount\",\"event\":[{\"props\":{\"activable\":true,\"defaultActived\":[1],\"activeMultiple\":true},\"trigger\":\"delay(300)\",\"expect\":[{\"trigger\":\"delay(300)\",\"delay\":true,\"exist\":{\".t-tree__item\":2}},{\"trigger\":\"click(.t-tree__item:nth-child(2))\",\"delay\":300,\"exist\":{\".t-tree__item.t-is-active\":2},\"event\":{\"active\":[[1,2]]}}]}]}}"
-  },
-  {
     "id": 538,
     "platform_framework": [
       "Vue(PC)",
@@ -47,6 +31,22 @@
     "custom_field_type": "Array<TreeNodeValue>",
     "syntactic_sugar": "sync",
     "test_description": "{\"PC\":{\"wrapper\":\"getTreeDefaultMount\",\"event\":[{\"props\":{\"activable\":true,\"actived\":[1]},\"trigger\":\"delay(300)\",\"expect\":[{\"trigger\":\"delay(300)\",\"delay\":true,\"exist\":{\".t-tree__item\":2}},{\"trigger\":\"click(.t-tree__item:nth-child(2))\",\"delay\":300,\"exist\":{\".t-tree__item.t-is-active\":1},\"event\":{\"active\":[[2]]}}]}]}}"
+  },
+  {
+    "id": 537,
+    "platform_framework": [
+      "Vue(PC)",
+      "React(PC)"
+    ],
+    "component": "Tree",
+    "field_category": "Props",
+    "field_name": "activeMultiple",
+    "field_type": [
+      "Boolean"
+    ],
+    "field_default_value": "false",
+    "field_desc_zh": "是否允许多个节点同时高亮",
+    "test_description": "{\"PC\":{\"wrapper\":\"getTreeDefaultMount\",\"event\":[{\"props\":{\"activable\":true,\"defaultActived\":[1],\"activeMultiple\":true},\"trigger\":\"delay(300)\",\"expect\":[{\"trigger\":\"delay(300)\",\"delay\":true,\"exist\":{\".t-tree__item\":2}},{\"trigger\":\"click(.t-tree__item:nth-child(2))\",\"delay\":300,\"exist\":{\".t-tree__item.t-is-active\":2},\"event\":{\"active\":[[1,2]]}}]}]}}"
   },
   {
     "id": 1718771238,
@@ -80,6 +80,40 @@
     "field_desc_zh": "是否允许在过滤时节点折叠节点"
   },
   {
+    "id": 525,
+    "platform_framework": [
+      "Vue(PC)",
+      "React(PC)"
+    ],
+    "component": "Tree",
+    "field_category": "Props",
+    "field_name": "checkable",
+    "field_type": [
+      "Boolean"
+    ],
+    "field_default_value": "false",
+    "field_desc_zh": "隐藏节点复选框"
+  },
+  {
+    "id": 1797912399,
+    "platform_framework": [
+      "React(PC)"
+    ],
+    "component": "Tree",
+    "field_category": "Props",
+    "field_name": "checkAllAffectedBy",
+    "field_type": [
+      "String"
+    ],
+    "field_default_value": "all",
+    "field_enum": [
+      "all",
+      "onlyEnabled"
+    ],
+    "field_desc_zh": "参与父节点全选、半选状态判定的子节点范围。all 表示所有子节点参与判断，包括禁用子节点；onlyEnabled 表示仅未禁用的子节点参与判断，没有可用子节点时，不由子节点推导出全选或半选状态。仅影响父节点状态的判定，不改变禁用子节点自身的选中状态。checkStrictly 为 true 时不生效",
+    "field_desc_en": "Child nodes that affect the checked and indeterminate states of parent nodes. all includes every child, including disabled children; onlyEnabled includes only enabled children. With onlyEnabled, no checked or indeterminate state is derived from children when all children are disabled. This option only controls parent state calculation and does not change the checked states of disabled children. It has no effect when checkStrictly is true"
+  },
+  {
     "id": 526,
     "platform_framework": [
       "Vue(PC)",
@@ -109,21 +143,6 @@
     ],
     "field_default_value": "false",
     "field_desc_zh": "父子节点选中状态不再关联，可各自选中或取消"
-  },
-  {
-    "id": 525,
-    "platform_framework": [
-      "Vue(PC)",
-      "React(PC)"
-    ],
-    "component": "Tree",
-    "field_category": "Props",
-    "field_name": "checkable",
-    "field_type": [
-      "Boolean"
-    ],
-    "field_default_value": "false",
-    "field_desc_zh": "隐藏节点复选框"
   },
   {
     "id": 519,
@@ -220,6 +239,23 @@
     "field_desc_zh": "是否展开全部节点"
   },
   {
+    "id": 532,
+    "platform_framework": [
+      "Vue(PC)",
+      "React(PC)"
+    ],
+    "component": "Tree",
+    "field_category": "Props",
+    "field_name": "expanded",
+    "field_type": [
+      "Array"
+    ],
+    "field_default_value": "[]",
+    "field_desc_zh": "展开的节点值",
+    "custom_field_type": "Array<TreeNodeValue>",
+    "syntactic_sugar": "sync"
+  },
+  {
     "id": 533,
     "platform_framework": [
       "Vue(PC)",
@@ -278,23 +314,6 @@
     ],
     "field_default_value": "false",
     "field_desc_zh": "展开子节点时是否自动展开父节点"
-  },
-  {
-    "id": 532,
-    "platform_framework": [
-      "Vue(PC)",
-      "React(PC)"
-    ],
-    "component": "Tree",
-    "field_category": "Props",
-    "field_name": "expanded",
-    "field_type": [
-      "Array"
-    ],
-    "field_default_value": "[]",
-    "field_desc_zh": "展开的节点值",
-    "custom_field_type": "Array<TreeNodeValue>",
-    "syntactic_sugar": "sync"
   },
   {
     "id": 545,

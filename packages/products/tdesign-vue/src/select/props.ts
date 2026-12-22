@@ -4,14 +4,13 @@
  * 该文件为脚本自动生成文件，请勿随意修改。如需修改请联系 PMC
  * */
 
-import { TdSelectProps } from './type';
-import { PropType } from 'vue';
-
+import type { PropType } from 'vue';
+import type { TdSelectProps } from './type';
 export default {
-  /** 宽度随内容自适应 */
-  autoWidth: Boolean,
   /** 自动聚焦 */
   autofocus: Boolean,
+  /** 宽度随内容自适应 */
+  autoWidth: Boolean,
   /** 无边框模式 */
   borderless: Boolean,
   /** 是否可以清空选项 */
@@ -102,7 +101,10 @@ export default {
     type: Object as PropType<TdSelectProps['popupProps']>,
   },
   /** 是否显示下拉框 */
-  popupVisible: Boolean,
+  popupVisible: {
+    type: Boolean,
+    default: undefined,
+  },
   /** 是否显示下拉框，非受控属性 */
   defaultPopupVisible: Boolean,
   /** 组件前置图标 */
@@ -170,6 +172,7 @@ export default {
   /** 选中值 */
   value: {
     type: [String, Number, Boolean, Object, Array, BigInt] as PropType<TdSelectProps['value']>,
+    default: undefined,
   },
   /** 选中值，非受控属性 */
   defaultValue: {

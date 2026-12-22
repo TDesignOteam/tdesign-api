@@ -91,21 +91,6 @@
     "field_desc_zh": "该节点是否允许被拖动，当树本身开启时，默认允许"
   },
   {
-    "id": 509,
-    "platform_framework": [
-      "Vue(PC)",
-      "React(PC)"
-    ],
-    "component": "TreeNodeState",
-    "field_category": "Props",
-    "field_name": "expandMutex",
-    "field_type": [
-      "Boolean"
-    ],
-    "field_default_value": "false",
-    "field_desc_zh": "子节点是否互斥展开"
-  },
-  {
     "id": 508,
     "platform_framework": [
       "Vue(PC)",
@@ -119,6 +104,21 @@
     ],
     "field_default_value": "false",
     "field_desc_zh": "节点是否已展开"
+  },
+  {
+    "id": 509,
+    "platform_framework": [
+      "Vue(PC)",
+      "React(PC)"
+    ],
+    "component": "TreeNodeState",
+    "field_category": "Props",
+    "field_name": "expandMutex",
+    "field_type": [
+      "Boolean"
+    ],
+    "field_default_value": "false",
+    "field_desc_zh": "子节点是否互斥展开"
   },
   {
     "id": 515,

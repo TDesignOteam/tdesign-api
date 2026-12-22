@@ -1,18 +1,12 @@
 import { find, camelCase, lowerFirst } from 'lodash-es';
-import {
-  TDESIGN_GLOBALS,
-  TYPES_COMBINE_MAP,
-  MOBILE_TYPES_COMBINE_MAP,
-  MINIPROGRAM_TYPES_COMBINE_MAP,
-  MOBILE_FRAMES,
-  getChatComponentMap,
-} from '../config/const.js';
+import { TDESIGN_GLOBALS, getTypesCombineMap } from '../config/const.js';
 import languageConfig from '../config/language/description.js';
 import {
   getApiTitles,
   getEventName,
   isPlugin,
   isTypeApi,
+  isApiSupportedByFramework,
   getTdCmpName,
   getVueEventEmitName,
   getDefaultValueName,
@@ -245,20 +239,7 @@ function formatDesc(api, { isUncontrol, current: config, framework, category }) 
 
 function getTsTypeFileName(cmp, config) {
   // 父子组件的 type.ts 需按实际生成规则取父组件目录，与 types/index.js 中的组合逻辑保持一致
-  const rMap = getCmpTypeCombineMap(
-    ['Miniprogram', 'UniApp'].includes(currentFramework)
-      ? Object.assign(
-          {},
-          TYPES_COMBINE_MAP,
-          MOBILE_TYPES_COMBINE_MAP,
-          MINIPROGRAM_TYPES_COMBINE_MAP,
-          getChatComponentMap(currentFramework),
-        )
-      : MOBILE_FRAMES.includes(currentFramework)
-        ? Object.assign({}, TYPES_COMBINE_MAP, MOBILE_TYPES_COMBINE_MAP, getChatComponentMap(currentFramework))
-        : Object.assign({}, TYPES_COMBINE_MAP, getChatComponentMap(currentFramework)),
-    currentFramework,
-  );
+  const rMap = getCmpTypeCombineMap(getTypesCombineMap(currentFramework), currentFramework);
   const parentName = rMap[cmp] || cmp;
   const fileName =
     {
@@ -500,7 +481,10 @@ function getVueApiDocs(componentMap, current, framework, globalConfigData, langu
       componentConfig = globalConfigData[getGlobalConfigName(cmp)];
     }
     // API 分类：Props / Events / Functions
-    const fieldCategoryMap = groupByFieldCategory(framework, componentMap[cmp]);
+    const fieldCategoryMap = groupByFieldCategory(
+      framework,
+      componentMap[cmp].filter((api) => isApiSupportedByFramework(api, framework)),
+    );
     Object.keys(fieldCategoryMap).forEach((category) => {
       const apiName = formatComponentName(cmp, category, framework);
       const blankLine = /(Events|InstanceFunctions|Props|Slots|External Classes)/.test(apiName) ? '\n' : '';

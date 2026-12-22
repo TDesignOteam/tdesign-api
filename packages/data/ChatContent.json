@@ -114,6 +114,6 @@
     "field_name": "click",
     "field_type": [],
     "field_desc_zh": "点击链接时触发",
-    "event_input": "(context: MarkdownClickContext)【import { MarkdownClickContext } from '@ChatMarkdown'】"
+    "event_input": "(context: MarkdownClickContext)【import { TdMarkdownClickContext as MarkdownClickContext } from '@ChatMarkdown'】"
   }
 ]
