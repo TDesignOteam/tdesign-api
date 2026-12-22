@@ -44,6 +44,7 @@ select | Object | - | Select global configs. Typescript: `SelectConfig` | N
 steps | Object | - | Steps global configs. Typescript: `StepsConfig` | N
 table | Object | - | Table global configs. Typescript: `TableConfig` | N
 tag | Object | - | Tag global configs. Typescript: `TagConfig` | N
+textarea | Object | - | Textarea global configs. Typescript: `TextareaConfig` | N
 timePicker | Object | - | TimePicker global configs. Typescript: `TimePickerConfig` | N
 transfer | Object | - | Transfer global configs. Typescript: `TransferConfig` | N
 tree | Object | - | Tree global configs. Typescript: `TreeConfig` | N
@@ -316,6 +317,13 @@ treeExpandAndFoldIcon | Function | undefined | Typescript: `TNode<{ type: 'expan
 name | type | default | description | required
 -- | -- | -- | -- | --
 closeIcon | Function | - | Typescript: `TNode`. [see more ts definition](https://github.com/Tencent/tdesign-react/blob/develop/packages/components/common.ts) | N
+
+### TextareaConfig
+
+name | type | default | description | required
+-- | -- | -- | -- | --
+clearText | String | - | Clear button text | N
+clearTrigger | String | focus | Trigger to show the clear button, valid when the textarea has a value. options: always/focus | N
 
 ### TimePickerConfig
 

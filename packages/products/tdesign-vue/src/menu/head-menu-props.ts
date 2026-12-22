@@ -4,19 +4,9 @@
  * 该文件为脚本自动生成文件，请勿随意修改。如需修改请联系 PMC
  * */
 
-import { TdHeadMenuProps } from '../menu/type';
-import { PropType } from 'vue';
-
+import type { PropType } from 'vue';
+import type { TdHeadMenuProps } from './type';
 export default {
-  /** 二级菜单展开方式，平铺展开和浮层展开 */
-  expandType: {
-    type: String as PropType<TdHeadMenuProps['expandType']>,
-    default: 'normal' as TdHeadMenuProps['expandType'],
-    validator(val: TdHeadMenuProps['expandType']): boolean {
-      if (!val) return true;
-      return ['normal', 'popup'].includes(val);
-    },
-  },
   /** 展开的子菜单集合 */
   expanded: {
     type: Array as PropType<TdHeadMenuProps['expanded']>,
@@ -27,6 +17,15 @@ export default {
     type: Array as PropType<TdHeadMenuProps['defaultExpanded']>,
     default: (): TdHeadMenuProps['defaultExpanded'] => [],
   },
+  /** 二级菜单展开方式，平铺展开和浮层展开 */
+  expandType: {
+    type: String as PropType<TdHeadMenuProps['expandType']>,
+    default: 'normal' as TdHeadMenuProps['expandType'],
+    validator(val: TdHeadMenuProps['expandType']): boolean {
+      if (!val) return true;
+      return ['normal', 'popup'].includes(val);
+    },
+  },
   /** 站点 LOGO */
   logo: {
     type: Function as PropType<TdHeadMenuProps['logo']>,
@@ -35,7 +34,7 @@ export default {
   operations: {
     type: Function as PropType<TdHeadMenuProps['operations']>,
   },
-  /** null */
+  /** undefined */
   theme: {
     type: String as PropType<TdHeadMenuProps['theme']>,
     default: 'light' as TdHeadMenuProps['theme'],

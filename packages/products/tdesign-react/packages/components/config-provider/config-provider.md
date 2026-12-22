@@ -44,6 +44,7 @@ select | Object | - | 选择器组件全局配置。TS 类型：`SelectConfig` |
 steps | Object | - | 步骤条组件全局配置。TS 类型：`StepsConfig` | N
 table | Object | - | 表格组件全局配置。TS 类型：`TableConfig` | N
 tag | Object | - | 标签全局配置。TS 类型：`TagConfig` | N
+textarea | Object | - | 多行文本框组件全局配置。TS 类型：`TextareaConfig` | N
 timePicker | Object | - | 时间选择器全局配置。TS 类型：`TimePickerConfig` | N
 transfer | Object | - | 穿梭框全局配置。TS 类型：`TransferConfig` | N
 tree | Object | - | 树组件全局配置。TS 类型：`TreeConfig` | N
@@ -316,6 +317,13 @@ treeExpandAndFoldIcon | Function | undefined | 树形结构，展开和折叠图
 名称 | 类型 | 默认值 | 描述 | 必传
 -- | -- | -- | -- | --
 closeIcon | Function | - | 关闭图标，【注意】使用渲染函数输出图标组件。TS 类型：`TNode`。[通用类型定义](https://github.com/Tencent/tdesign-react/blob/develop/packages/components/common.ts) | N
+
+### TextareaConfig
+
+名称 | 类型 | 默认值 | 描述 | 必传
+-- | -- | -- | -- | --
+clearText | String | - | 语言配置，清空按钮文案 | N
+clearTrigger | String | focus | 清空按钮触发方式，仅在文本框有值时有效。可选项：always/focus | N
 
 ### TimePickerConfig
 

@@ -152,6 +152,10 @@ export interface GlobalConfigProvider {
    */
   tag?: TagConfig;
   /**
+   * 多行文本框组件全局配置
+   */
+  textarea?: TextareaConfig;
+  /**
    * 时间选择器全局配置
    */
   timePicker?: TimePickerConfig;
@@ -846,6 +850,19 @@ export interface TagConfig {
    * 关闭图标，【注意】使用渲染函数输出图标组件
    */
   closeIcon?: TNode;
+}
+
+export interface TextareaConfig {
+  /**
+   * 语言配置，清空按钮文案
+   * @default ''
+   */
+  clearText?: string;
+  /**
+   * 清空按钮触发方式，仅在文本框有值时有效
+   * @default focus
+   */
+  clearTrigger?: 'always' | 'focus';
 }
 
 export interface TimePickerConfig {

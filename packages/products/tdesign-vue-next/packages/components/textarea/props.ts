@@ -16,6 +16,11 @@ export default {
     type: [Boolean, Object] as PropType<TdTextareaProps['autosize']>,
     default: false as TdTextareaProps['autosize'],
   },
+  /** 是否显示清空按钮。值为 `true` 时等价于 `{ position: 'top', type: 'icon' }`。`position` 表示清空按钮位置，可选值：top / center / bottom。`type` 表示清空按钮类型，可选值：icon / text */
+  clearable: {
+    type: [Boolean, Object] as PropType<TdTextareaProps['clearable']>,
+    default: false as TdTextareaProps['clearable'],
+  },
   /** 文字计数元素。设置 `maxlength` 或 `maxchanacter` 时，默认为 true */
   count: {
     type: [Boolean, Function] as PropType<TdTextareaProps['count']>,

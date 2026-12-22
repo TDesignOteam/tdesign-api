@@ -2344,6 +2344,7 @@
       "allow-input-over-max",
       "autofocus",
       "autosize",
+      "clearable",
       "count",
       "disabled",
       "maxcharacter",

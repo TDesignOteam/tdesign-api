@@ -4,9 +4,8 @@
  * 该文件为脚本自动生成文件，请勿随意修改。如需修改请联系 PMC
  * */
 
-import { TdAnchorItemProps } from '../anchor/type';
-import { PropType } from 'vue';
-
+import type { PropType } from 'vue';
+import type { TdAnchorItemProps } from './type';
 export default {
   /** 自定义滚动效果，为true时点击锚点链接后不会使用js动画平滑滚动到锚点目标元素 */
   customScroll: Boolean,

@@ -38,6 +38,13 @@ export interface TdPopupProps {
     value?: number;
   };
   /**
+   * 弹出层最大宽度，仅顶部和底部弹出场景有效。
+   */
+  maxWidth?: {
+    type: null;
+    value?: string | number;
+  };
+  /**
    * 遮罩层的属性，透传至 overlay
    * @default {}
    */

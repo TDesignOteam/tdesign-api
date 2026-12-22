@@ -91,7 +91,9 @@
       "Vue(PC)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "React(Mobile)",
+      "Miniprogram",
+      "UniApp"
     ],
     "component": "PrimaryTable",
     "field_category": "Props",
@@ -259,7 +261,8 @@
       "Vue(PC)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "React(Mobile)",
+      "UniApp"
     ],
     "component": "PrimaryTable",
     "field_category": "Props",
@@ -297,7 +300,9 @@
       "Vue(PC)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "React(Mobile)",
+      "Miniprogram",
+      "UniApp"
     ],
     "component": "PrimaryTable",
     "field_category": "Props",
@@ -332,7 +337,9 @@
       "Vue(PC)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "React(Mobile)",
+      "Miniprogram",
+      "UniApp"
     ],
     "component": "PrimaryTable",
     "field_category": "Props",
@@ -440,7 +447,9 @@
       "Vue(PC)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "React(Mobile)",
+      "Miniprogram",
+      "UniApp"
     ],
     "component": "PrimaryTable",
     "field_category": "Props",
@@ -458,7 +467,9 @@
       "Vue(PC)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "React(Mobile)",
+      "Miniprogram",
+      "UniApp"
     ],
     "component": "PrimaryTable",
     "field_category": "Props",
@@ -479,7 +490,8 @@
       "Vue(PC)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "React(Mobile)",
+      "UniApp"
     ],
     "component": "PrimaryTable",
     "field_category": "Props",
@@ -630,7 +642,8 @@
       "Vue(PC)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "React(Mobile)",
+      "Miniprogram"
     ],
     "component": "PrimaryTable",
     "field_category": "Events",

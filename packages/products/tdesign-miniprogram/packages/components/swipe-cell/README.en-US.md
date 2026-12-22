@@ -9,6 +9,7 @@ name | type | default | description | required
 style | Object | - | CSS(Cascading Style Sheets) | N
 custom-style | Object | - | CSS(Cascading Style Sheets)，used to set style on virtual component | N
 disabled | Boolean | - | \- | N
+full-swipe | Boolean | false | `1.18.1` | N
 left | Array | - | Typescript: `Array<SwipeActionItem>` | N
 opened | Boolean / Array | false | Typescript: `boolean \| Array<boolean>` | N
 right | Array | - | Typescript: `Array<SwipeActionItem>` `interface SwipeActionItem {text?: string; icon?: string \| object, className?: string; style?: string; onClick?: () => void; [key: string]: any }`. [see more ts definition](https://github.com/Tencent/tdesign-miniprogram/blob/develop/packages/components/swipe-cell/type.ts) | N
