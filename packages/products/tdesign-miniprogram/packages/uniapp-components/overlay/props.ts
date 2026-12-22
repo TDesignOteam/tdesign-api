@@ -27,6 +27,7 @@ export default {
   /** 遮罩层级，默认为 11000 */
   zIndex: {
     type: Number,
+    default: 11000,
   },
   /** 点击遮罩时触发 */
   onClick: {

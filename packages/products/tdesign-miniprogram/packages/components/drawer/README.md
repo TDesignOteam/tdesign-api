@@ -17,7 +17,7 @@ show-overlay | Boolean | true | 是否显示遮罩层 | N
 title | String | - | `0.29.0`。抽屉的标题 | N
 using-custom-navbar | Boolean | false | 是否使用了自定义导航栏 | N
 visible | Boolean | false | 组件是否可见 | N
-z-index | Number | - | 抽屉层级，Web 侧样式默认为 1500，移动端样式默认 1500，小程序样式默认为 11500 | N
+z-index | Number | 11500 | 抽屉层级，Web 侧样式默认为 1500，移动端样式默认 1500，小程序样式默认为 11500 | N
 
 ### Drawer Events
 

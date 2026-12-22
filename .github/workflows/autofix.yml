@@ -24,6 +24,9 @@ jobs:
       - name: Install Dependencies
         run: pnpm ci
 
+      - name: Test API generation
+        run: node --test packages/scripts/generate/index.test.js
+
       - name: Generate API for Vue(PC)
         run: pnpm api:docs -- ALL 'Vue(PC)'
 

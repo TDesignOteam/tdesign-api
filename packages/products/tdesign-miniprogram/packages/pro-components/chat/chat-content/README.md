@@ -17,4 +17,4 @@ status | String | - | 正文状态。可选项：error / '' | N
 
 名称 | 参数 | 描述
 -- | -- | --
-click | `(detail: MarkdownClickContext)` | 点击链接时触发。[详细类型定义](https://github.com/Tencent/tdesign-miniprogram/blob/develop/packages/pro-components/chat/chat-content/type.ts)。<br/>`import { MarkdownClickContext } from '@ChatMarkdown'`<br/>
+click | `(detail: MarkdownClickContext)` | 点击链接时触发。[详细类型定义](https://github.com/Tencent/tdesign-miniprogram/blob/develop/packages/pro-components/chat/chat-content/type.ts)。<br/>`import { TdMarkdownClickContext as MarkdownClickContext } from '@ChatMarkdown'`<br/>

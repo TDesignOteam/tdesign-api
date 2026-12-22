@@ -37,7 +37,7 @@ export default {
   /** 展开的面板集合 */
   value: {
     type: Array as PropType<TdCollapseProps['value']>,
-    default: (): TdCollapseProps['value'] => [],
+    default: undefined,
   },
   /** 展开的面板集合，非受控属性 */
   defaultValue: {

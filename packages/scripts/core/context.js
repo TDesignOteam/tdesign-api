@@ -152,6 +152,11 @@ function getParentComponentNames(components, mergeMap) {
   return components.filter((name) => !childOnly.has(name));
 }
 
+function isApiSupportedByFramework(api, framework) {
+  // Vue2 / Vue3 共用 Vue(PC) 数据，但 Loading 的应用上下文参数仅 Vue3 支持。
+  return !(framework === 'Vue(PC)' && api.component === '$Loading' && api.field_name === 'context');
+}
+
 export {
   API_ORIGIN,
   getLabelByKey,
@@ -177,4 +182,5 @@ export {
   getGlobalConfigName,
   resolveComponentMergeList,
   getParentComponentNames,
+  isApiSupportedByFramework,
 };

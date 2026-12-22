@@ -46,18 +46,17 @@ pnpm api:docs -- Dialog 'Vue(PC)'
 pnpm api:docs -- Dialog 'VueNext(PC)'
 pnpm api:docs -- Dialog 'React(PC)'
 
-# Vue2 里用 useDefault / useVModel 的受控组件，必须带 useDefault
-pnpm api:docs -- Select 'Vue(PC)' useDefault
+pnpm api:docs -- Select 'Vue(PC)'
 
 # 直接写到同级组件库仓库
 pnpm api:docs -- Button 'VueNext(PC)' finalProject
 ```
 
-`Vue(PC)` 需要 `useDefault` 的组件：Table、RangeInput、SelectInput、TagInput、Select、TreeSelect、Cascader、DatePicker、TimePicker、Upload、Menu、AutoComplete。`VueNext(PC)`、`Vue(Mobile)` 会自动按 `useDefault` 生成 props。
+`Vue(PC)` 按 `config/vue2-prop-defaults.js` 中的属性配置生成默认值。`VueNext(PC)`、`Vue(Mobile)` 会自动按 `useDefault` 生成 props。
 
 ### 全量文档
 
-全量只允许出文档，且必须带 `onlyDocs`，不要带 `useDefault`。类型和 props 请按组件单独导出。
+`ALL` 默认生成文档、类型和 props。仅生成文档时加 `onlyDocs`。
 
 ```bash
 pnpm api:docs -- ALL 'Vue(PC)' onlyDocs
@@ -78,8 +77,8 @@ pnpm api:docs -- ALL 'UniApp' onlyDocs
 | name          | description                                 |
 | ------------- | ------------------------------------------- |
 | finalProject  | 写到同级组件库。默认写本仓库 `packages/products`          |
-| onlyDocs      | 只出文档。`ALL` 时必须带上                            |
-| useDefault    | 仅 Vue2 需要。`useDefault` / `useVModel` 受控组件必带 |
+| onlyDocs      | 只出文档                                    |
+| useDefault    | 手动将 Vue2 受控 props 的默认值设为 `undefined` |
 | vitest        | 同时输出测试用例                                    |
 | isUseUnitTest | 同时输出单元测试                                    |
 

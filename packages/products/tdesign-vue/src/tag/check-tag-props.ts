@@ -8,7 +8,10 @@ import type { PropType } from 'vue';
 import type { TdCheckTagProps } from './type';
 export default {
   /** 标签选中的状态，默认风格（theme=default）才有选中态 */
-  checked: Boolean,
+  checked: {
+    type: Boolean,
+    default: undefined,
+  },
   /** 标签选中的状态，默认风格（theme=default）才有选中态，非受控属性 */
   defaultChecked: Boolean,
   /** 透传标签选中态属性 */

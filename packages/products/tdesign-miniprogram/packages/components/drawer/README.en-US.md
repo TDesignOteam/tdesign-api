@@ -17,7 +17,7 @@ show-overlay | Boolean | true | \- | N
 title | String | - | `0.29.0` | N
 using-custom-navbar | Boolean | false | \- | N
 visible | Boolean | false | \- | N
-z-index | Number | - | \- | N
+z-index | Number | 11500 | \- | N
 
 ### Drawer Events
 

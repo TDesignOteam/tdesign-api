@@ -27,4 +27,3 @@ zIndex | Number | - | \- | N
 name | params | default | description
 -- | -- | -- | --
 options | Function | - | required. Typescript: `boolean \| TdLoadingProps`
-context | \- | - | Typescript: `AppContext`. [see more ts definition](https://github.com/Tencent/tdesign-vue/blob/develop/src/common.ts)

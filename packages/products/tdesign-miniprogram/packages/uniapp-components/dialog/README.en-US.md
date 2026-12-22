@@ -20,7 +20,7 @@ show-overlay | Boolean | true | \- | N
 title | String | - | \- | N
 using-custom-navbar | Boolean | false | \- | N
 visible | Boolean | - | \- | N
-z-index | Number | - | \- | N
+z-index | Number | 11500 | \- | N
 
 ### Dialog Events
 

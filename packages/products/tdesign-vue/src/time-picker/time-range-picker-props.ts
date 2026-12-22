@@ -93,6 +93,7 @@ export default {
   /** 选中值 */
   value: {
     type: Array as PropType<TdTimeRangePickerProps['value']>,
+    default: undefined,
   },
   /** 选中值，非受控属性 */
   defaultValue: {

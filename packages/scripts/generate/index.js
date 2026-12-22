@@ -17,7 +17,6 @@ import { generateTypes } from '../types/index.js';
 import { generateReactDefaultProps } from '../types/react-default-props.js';
 import { generateVueProps } from '../types/vue-props.js';
 import { generateUnitTest } from '../unit/index.js';
-import { NEED_USE_DEFAULT_OR_USE_VMODEL } from '../vitest/const/vue2-use-default.js';
 import { generateVitestUnitCase } from '../vitest/generate-vitest-unit-case.js';
 import { generateTestDescriptionToVitestFile } from '../vitest/tests/core/utils.js';
 
@@ -38,14 +37,14 @@ function printHelp() {
 flags:
   finalProject  写入同级组件库。默认写入本仓库 packages/products
   onlyDocs      只生成 API 文档，不出 type.ts / props.ts
-  useDefault    Vue(PC) 受控组件生成 props 时使用。当前组件：${NEED_USE_DEFAULT_OR_USE_VMODEL.join('、')}
+  useDefault    手动将 Vue(PC) 受控 props 的默认值设为 undefined
   vitest        同时输出测试用例
   isUseUnitTest 同时输出单元测试
 
 示例:
   pnpm api:docs -- Button 'Vue(PC)'
   pnpm api:docs -- Button 'VueNext(PC)' finalProject
-  pnpm api:docs -- Select 'Vue(PC)' useDefault,finalProject
+  pnpm api:docs -- Select 'Vue(PC)' finalProject
   pnpm api:docs -- ALL 'Vue(PC)' onlyDocs
   pnpm api:docs -- ALL 'Vue(PC)'
   pnpm api:docs -- ALL 'Vue(PC)' finalProject
@@ -66,8 +65,6 @@ if (!component || !framework) {
 
 const { useDefault, onlyDocs, isUseUnitTest, vitest } = parseParams(allParams);
 
-let selfUseDefault = useDefault;
-
 // 全量生成：一次遍历所有已登记组件，输出文档；未带 onlyDocs 时同时输出 type.ts / props.ts
 if (isAll(component)) {
   if (onlyDocs) {
@@ -82,7 +79,7 @@ if (isAll(component)) {
 /**
  * 解析参数字符串
  * onlyDocs 输出纯文档，不包含任何 API 定义
- * useDefault 是否使用 hook useDefault/useVModel 处理受控和非受控（部分 Vue2 组件使用的是 mapProps）
+ * useDefault 手动覆盖 Vue2 受控 props 的默认值
  * finalProject 是否在当前项目目录下生成对应生成相关文件，默认输出到各框架项目目录中
  * isUseUnitTest 是否输出单测用例
  *
@@ -118,12 +115,8 @@ async function generateComponentApi() {
   if (!onlyDocs) {
     // 生成 API 类型定义文件
     await generateTypes(baseData, framework);
-    if (['VueNext(PC)', 'Vue(Mobile)'].includes(framework)) {
-      selfUseDefault = true;
-    }
-
     // 生成 props 文件
-    generateVueProps(baseData, framework, selfUseDefault);
+    generateVueProps(baseData, framework, useDefault);
     // 生成 React defaultProps 文件
     if (framework.indexOf('React') !== -1) {
       await generateReactDefaultProps(baseData, framework);
@@ -174,12 +167,10 @@ async function generateAllComponentsApi() {
   for (let i = 0; i < targets.length; i += 1) {
     const name = targets[i];
     const baseData = pick(frameworkData, resolveComponentMergeList(cmpMap, name));
-    const currentUseDefault =
-      useDefault || (['VueNext(PC)', 'Vue(Mobile)'].includes(framework) ? true : selfUseDefault);
     try {
       if (!onlyDocs) {
         await generateTypes(baseData, framework);
-        generateVueProps(baseData, framework, currentUseDefault);
+        generateVueProps(baseData, framework, useDefault);
         if (framework.indexOf('React') !== -1) {
           await generateReactDefaultProps(baseData, framework);
         }

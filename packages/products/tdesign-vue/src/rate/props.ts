@@ -50,7 +50,7 @@ export default {
   /** 选择评分的值 */
   value: {
     type: Number,
-    default: 0,
+    default: undefined,
   },
   /** 选择评分的值，非受控属性 */
   defaultValue: {

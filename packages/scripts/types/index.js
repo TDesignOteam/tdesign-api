@@ -17,6 +17,7 @@ import {
   getFolderName,
   getDefaultValueName,
   isComponentFunction,
+  isApiSupportedByFramework,
   getInstanceName,
   getApiComponentMapByFrameWork,
 } from '../core/context.js';
@@ -513,7 +514,7 @@ function getTypeScriptDesc(componentMap, framework) {
     // 组件实例方法
     const instanceFunctions = [];
     let returnName;
-    const apis = componentMap[cmp];
+    const apis = componentMap[cmp].filter((api) => isApiSupportedByFramework(api, framework));
     const isPluginFunctions = isPlugin(cmp);
     const miniprogram = {};
     const pickedKeys = getExtendedPickKeys(

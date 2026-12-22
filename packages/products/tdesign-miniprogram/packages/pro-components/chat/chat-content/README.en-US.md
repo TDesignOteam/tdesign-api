@@ -17,4 +17,4 @@ status | String | - | options: error / '' | N
 
 name | params | description
 -- | -- | --
-click | `(detail: MarkdownClickContext)` | [see more ts definition](https://github.com/Tencent/tdesign-miniprogram/blob/develop/packages/pro-components/chat/chat-content/type.ts). <br/>`import { MarkdownClickContext } from '@ChatMarkdown'`<br/>
+click | `(detail: MarkdownClickContext)` | [see more ts definition](https://github.com/Tencent/tdesign-miniprogram/blob/develop/packages/pro-components/chat/chat-content/type.ts). <br/>`import { TdMarkdownClickContext as MarkdownClickContext } from '@ChatMarkdown'`<br/>

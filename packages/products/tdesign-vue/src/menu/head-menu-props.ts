@@ -10,7 +10,7 @@ export default {
   /** 展开的子菜单集合 */
   expanded: {
     type: Array as PropType<TdHeadMenuProps['expanded']>,
-    default: (): TdHeadMenuProps['expanded'] => [],
+    default: undefined,
   },
   /** 展开的子菜单集合，非受控属性 */
   defaultExpanded: {

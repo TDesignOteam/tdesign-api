@@ -12,7 +12,7 @@ export default {
   /** 子菜单展开的导航集合 */
   expanded: {
     type: Array as PropType<TdMenuProps['expanded']>,
-    default: (): TdMenuProps['expanded'] => [],
+    default: undefined,
   },
   /** 子菜单展开的导航集合，非受控属性 */
   defaultExpanded: {

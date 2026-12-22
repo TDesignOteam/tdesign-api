@@ -6,6 +6,7 @@ import {
   getEventName,
   isPlugin,
   isTypeApi,
+  isApiSupportedByFramework,
   getTdCmpName,
   getVueEventEmitName,
   getDefaultValueName,
@@ -480,7 +481,10 @@ function getVueApiDocs(componentMap, current, framework, globalConfigData, langu
       componentConfig = globalConfigData[getGlobalConfigName(cmp)];
     }
     // API 分类：Props / Events / Functions
-    const fieldCategoryMap = groupByFieldCategory(framework, componentMap[cmp]);
+    const fieldCategoryMap = groupByFieldCategory(
+      framework,
+      componentMap[cmp].filter((api) => isApiSupportedByFramework(api, framework)),
+    );
     Object.keys(fieldCategoryMap).forEach((category) => {
       const apiName = formatComponentName(cmp, category, framework);
       const blankLine = /(Events|InstanceFunctions|Props|Slots|External Classes)/.test(apiName) ? '\n' : '';

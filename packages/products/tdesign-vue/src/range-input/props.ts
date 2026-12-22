@@ -85,7 +85,7 @@ export default {
   /** 范围输入框的值 */
   value: {
     type: Array as PropType<TdRangeInputProps['value']>,
-    default: (): TdRangeInputProps['value'] => [],
+    default: undefined,
   },
   /** 范围输入框的值，非受控属性 */
   defaultValue: {

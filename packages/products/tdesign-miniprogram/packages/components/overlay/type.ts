@@ -47,6 +47,7 @@ export interface TdOverlayProps {
   };
   /**
    * 遮罩层级，默认为 11000
+   * @default 11000
    */
   zIndex?: {
     type: NumberConstructor;

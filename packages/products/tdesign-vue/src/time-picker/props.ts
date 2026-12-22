@@ -100,7 +100,7 @@ export default {
   /** 选中值 */
   value: {
     type: String as PropType<TdTimePickerProps['value']>,
-    default: '',
+    default: undefined,
   },
   /** 选中值，非受控属性 */
   defaultValue: {

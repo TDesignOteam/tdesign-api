@@ -9,6 +9,7 @@ export const treeDefaultProps: TdTreeProps = {
   activeMultiple: false,
   allowFoldNodeOnFilter: false,
   checkable: false,
+  checkAllAffectedBy: 'all',
   checkStrictly: false,
   data: [],
   disableCheck: false,
