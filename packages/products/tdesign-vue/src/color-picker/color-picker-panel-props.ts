@@ -4,9 +4,8 @@
  * 该文件为脚本自动生成文件，请勿随意修改。如需修改请联系 PMC
  * */
 
-import { TdColorPickerPanelProps } from './type';
-import { PropType } from 'vue';
-
+import type { PropType } from 'vue';
+import type { TdColorPickerPanelProps } from './type';
 export default {
   /** 颜色模式选择。同时支持单色和渐变两种模式，可仅使用单色或者渐变其中一种模式，也可以同时使用。`monochrome` 表示单色，`linear-gradient` 表示渐变色 */
   colorModes: {
@@ -33,12 +32,12 @@ export default {
   },
   /** 最近使用的颜色。值为 [] 表示以组件内部的“最近使用颜色”为准，值长度大于 0 则以该值为准显示“最近使用颜色”。值为 false 或 null 则完全不显示“最近使用颜色” */
   recentColors: {
-    type: [Boolean, Array] as PropType<TdColorPickerPanelProps['recentColors']>,
+    type: [Boolean, Array, null] as PropType<TdColorPickerPanelProps['recentColors']>,
     default: (): TdColorPickerPanelProps['recentColors'] => [],
   },
   /** 最近使用的颜色。值为 [] 表示以组件内部的“最近使用颜色”为准，值长度大于 0 则以该值为准显示“最近使用颜色”。值为 false 或 null 则完全不显示“最近使用颜色”，非受控属性 */
   defaultRecentColors: {
-    type: [Boolean, Array] as PropType<TdColorPickerPanelProps['defaultRecentColors']>,
+    type: [Boolean, Array, null] as PropType<TdColorPickerPanelProps['defaultRecentColors']>,
     default: (): TdColorPickerPanelProps['defaultRecentColors'] => [],
   },
   /** 透传 SelectInputProps 筛选器输入框组件全部属性 */
@@ -52,7 +51,7 @@ export default {
   },
   /** 系统预设的颜色样例，值为 `null` 或 `[]` 则不显示系统色，值为 `undefined` 会显示组件内置的系统默认色 */
   swatchColors: {
-    type: Array as PropType<TdColorPickerPanelProps['swatchColors']>,
+    type: [Array, null] as PropType<TdColorPickerPanelProps['swatchColors']>,
   },
   /** 色值 */
   value: {

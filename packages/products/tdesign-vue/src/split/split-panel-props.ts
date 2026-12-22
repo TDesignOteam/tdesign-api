@@ -4,9 +4,8 @@
  * 该文件为脚本自动生成文件，请勿随意修改。如需修改请联系 PMC
  * */
 
-import { TdSplitPanelProps } from '../split/type';
-import { PropType } from 'vue';
-
+import type { PropType } from 'vue';
+import type { TdSplitPanelProps } from './type';
 export default {
   /** 初始面板大小，支持数字 px 或者文字 '百分比%' 类型 */
   defaultSize: {

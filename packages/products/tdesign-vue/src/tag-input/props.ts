@@ -4,9 +4,8 @@
  * 该文件为脚本自动生成文件，请勿随意修改。如需修改请联系 PMC
  * */
 
-import { TdTagInputProps } from './type';
-import { PropType } from 'vue';
-
+import type { PropType } from 'vue';
+import type { TdTagInputProps } from './type';
 export default {
   /** 宽度随内容自适应 */
   autoWidth: Boolean,
@@ -41,7 +40,7 @@ export default {
   /** 输入框的值 */
   inputValue: {
     type: [String, Number] as PropType<TdTagInputProps['inputValue']>,
-    default: '',
+    default: undefined,
   },
   /** 输入框的值，非受控属性 */
   defaultInputValue: {
@@ -119,7 +118,7 @@ export default {
   /** 值 */
   value: {
     type: Array as PropType<TdTagInputProps['value']>,
-    default: (): TdTagInputProps['value'] => [],
+    default: undefined,
   },
   /** 值，非受控属性 */
   defaultValue: {

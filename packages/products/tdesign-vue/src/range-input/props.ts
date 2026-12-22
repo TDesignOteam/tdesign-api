@@ -4,9 +4,8 @@
  * 该文件为脚本自动生成文件，请勿随意修改。如需修改请联系 PMC
  * */
 
-import { TdRangeInputProps } from './type';
-import { PropType } from 'vue';
-
+import type { PropType } from 'vue';
+import type { TdRangeInputProps } from './type';
 export default {
   /** 输入框高亮状态序号 */
   activeIndex: {
@@ -86,7 +85,7 @@ export default {
   /** 范围输入框的值 */
   value: {
     type: Array as PropType<TdRangeInputProps['value']>,
-    default: (): TdRangeInputProps['value'] => [],
+    default: undefined,
   },
   /** 范围输入框的值，非受控属性 */
   defaultValue: {

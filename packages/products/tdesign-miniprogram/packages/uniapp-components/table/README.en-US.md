@@ -81,5 +81,5 @@ sort-icon | sort icon
 
 name | type | default | description | required
 -- | -- | -- | -- | --
-sorter | Boolean / Function | false | sort configs. Typescript: `boolean \| SorterFun<T>` `type SorterFun<T> = (a: T, b: T) => number`. [see more ts definition](https://github.com/tencent/tdesign-miniprogram/blob/develop/packages/uniapp-components/table/type.ts) | N
+sorter | Boolean / Function | false | sort configs. Typescript: `boolean` | N
 sort-type | String | all | sort options. options: desc/asc/all. Typescript: `SortType` `type SortType = 'desc' \| 'asc' \| 'all'`. [see more ts definition](https://github.com/tencent/tdesign-miniprogram/blob/develop/packages/uniapp-components/table/type.ts) | N

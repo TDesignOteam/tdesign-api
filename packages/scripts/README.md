@@ -46,18 +46,17 @@ pnpm api:docs -- Dialog 'Vue(PC)'
 pnpm api:docs -- Dialog 'VueNext(PC)'
 pnpm api:docs -- Dialog 'React(PC)'
 
-# Vue2 里用 useDefault / useVModel 的受控组件，必须带 useDefault
-pnpm api:docs -- Select 'Vue(PC)' useDefault
+pnpm api:docs -- Select 'Vue(PC)'
 
 # 直接写到同级组件库仓库
 pnpm api:docs -- Button 'VueNext(PC)' finalProject
 ```
 
-`Vue(PC)` 需要 `useDefault` 的组件：Table、RangeInput、SelectInput、TagInput、Select、TreeSelect、Cascader、DatePicker、TimePicker、Upload、Menu、AutoComplete。`VueNext(PC)`、`Vue(Mobile)` 会自动按 `useDefault` 生成 props。
+`Vue(PC)` 按 `config/vue2-prop-defaults.js` 中的属性配置生成默认值。`VueNext(PC)`、`Vue(Mobile)` 会自动按 `useDefault` 生成 props。
 
 ### 全量文档
 
-全量只允许出文档，且必须带 `onlyDocs`，不要带 `useDefault`。类型和 props 请按组件单独导出。
+`ALL` 默认生成文档、类型和 props。仅生成文档时加 `onlyDocs`。
 
 ```bash
 pnpm api:docs -- ALL 'Vue(PC)' onlyDocs
@@ -78,17 +77,33 @@ pnpm api:docs -- ALL 'UniApp' onlyDocs
 | name          | description                                 |
 | ------------- | ------------------------------------------- |
 | finalProject  | 写到同级组件库。默认写本仓库 `packages/products`          |
-| onlyDocs      | 只出文档。`ALL` 时必须带上                            |
-| useDefault    | 仅 Vue2 需要。`useDefault` / `useVModel` 受控组件必带 |
+| onlyDocs      | 只出文档                                    |
+| useDefault    | 手动将 Vue2 受控 props 的默认值设为 `undefined` |
 | vitest        | 同时输出测试用例                                    |
 | isUseUnitTest | 同时输出单元测试                                    |
 
 ## 产物规则
 
-父子关系统一由 `config/files-combine.js` 决定：
+父子关系统一由 `config/files-combine.js` 决定。该文件把各端关系拆成四张表，按框架叠加：
 
-- `COMPONENT_API_MD_MAP`（及 Mobile / Mini 覆盖）：文档合并到父组件目录
-- `TYPES_COMBINE_MAP`：`type.ts` 合并到父组件目录
+| 表                                 | 适用端               | 用途                                |
+| ---------------------------------- | -------------------- | ----------------------------------- |
+| `COMPONENT_API_MD_MAP`             | 所有端               | 文档合并到父组件目录（通用）        |
+| `MOBILE_COMPONENT_API_MD_MAP`      | H5 端                | 文档合并，覆盖与 Web 异构的组件     |
+| `MINIPROGRAM_COMPONENT_API_MD_MAP` | 小程序 / UniApp      | 文档合并（小程序专有）              |
+| `CHAT_COMPONENT_MAP`               | 带独立 chat 包的框架 | Chat 系列拆分到 `@tdesign-xxx/chat` |
+
+`TYPES_COMBINE_MAP` / `MOBILE_TYPES_COMBINE_MAP` / `MINIPROGRAM_TYPES_COMBINE_MAP` 与之对应，决定 `type.ts` 落哪个组件目录。
+
+H5 表只叠加给 H5，小程序表只叠加给小程序，两张表互不叠加，因此它们内部不需要 `excludes`；只有通用表需要标注哪些端不适用。
+
+各端叠加哪几张表写在 `FRAMEWORK_MAP_TAGS`，脚本侧只用这几个方法，不要再写 `if (framework === ...)`：
+
+- `getDocsComponentMaps(framework)` / `getTypesComponentMaps(framework)`：取当前框架「父组件 -> 子组件列表」
+- `getDocsCombineMap(framework)` / `getTypesCombineMap(framework)`：取当前框架已叠加、未筛选的配置表
+
+单条配置支持三种写法：`['A', 'B']`（全端生效）、`{ list, includes }` / `{ list, excludes }`（限定端）、`[{ list, includes }]`（同一父组件在不同端的多套关系）。
+
 - 仅文档需要、类型已在 `common.ts` 或父组件内联的 TS（如 `TScroll`、`ScrollbarValues`）不要再单独建目录
 
 `map.json` 里 `type: "TS"` 的是类型，`type: "plugin"` 的是插件，二者都不出 `props.ts`。未在 map 登记的名称不出独立目录。
