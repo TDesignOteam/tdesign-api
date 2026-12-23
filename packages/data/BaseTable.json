@@ -279,23 +279,6 @@
     "test_description": "{\"PC\":{\"dom\":[\"tfoot.t-table__footer\", {\"tfoot > tr\":2}], \"wrapper\":\"getNormalTableMount\"}}"
   },
   {
-    "id": 2633,
-    "platform_framework": [
-      "Vue(PC)",
-      "React(PC)"
-    ],
-    "component": "BaseTable",
-    "field_category": "Props",
-    "field_name": "footerAffixProps",
-    "field_type": [
-      "Object"
-    ],
-    "field_desc_zh": "请更为使用 `footerAffixedBottom`。表尾吸底基于 Affix 组件开发，透传全部 Affix 组件属性",
-    "field_desc_en": "affix props",
-    "custom_field_type": "Partial<AffixProps>",
-    "deprecated": true
-  },
-  {
     "id": 2632,
     "platform_framework": [
       "Vue(PC)",
@@ -312,6 +295,23 @@
     "field_desc_zh": "表尾吸底。使用该功能，需要非常注意表格是相对于哪一个父元素进行滚动。值为 `true`，则表示相对于整个窗口吸底。如果表格滚动的父元素不是整个窗口，请通过 `footerAffixedBottom.container` 调整固钉的吸顶范围。基于 Affix 组件开发，透传全部 Affix 组件属性",
     "field_desc_en": "affix foot to viewport bottom",
     "custom_field_type": "boolean | Partial<AffixProps>"
+  },
+  {
+    "id": 2633,
+    "platform_framework": [
+      "Vue(PC)",
+      "React(PC)"
+    ],
+    "component": "BaseTable",
+    "field_category": "Props",
+    "field_name": "footerAffixProps",
+    "field_type": [
+      "Object"
+    ],
+    "field_desc_zh": "请更为使用 `footerAffixedBottom`。表尾吸底基于 Affix 组件开发，透传全部 Affix 组件属性",
+    "field_desc_en": "affix props",
+    "custom_field_type": "Partial<AffixProps>",
+    "deprecated": true
   },
   {
     "id": 2878,
@@ -335,23 +335,6 @@
     "test_description": "{\"PC\":{\"tnode\":{ \"dom\":[\".t-table__footer\", \".t-table__row-full-element\", \"td[colspan=\\\"3\\\"]\"] }, \"wrapper\":\"getNormalTableMount\"}}"
   },
   {
-    "id": 2382,
-    "platform_framework": [
-      "Vue(PC)",
-      "React(PC)"
-    ],
-    "component": "BaseTable",
-    "field_category": "Props",
-    "field_name": "headerAffixProps",
-    "field_type": [
-      "Object"
-    ],
-    "field_desc_zh": "请更为使用 `headerAffixedTop`。表头吸顶基于 Affix 组件开发，透传全部 Affix 组件属性",
-    "field_desc_en": "affix props",
-    "custom_field_type": "Partial<AffixProps>【import { AffixProps } from '@Affix'】",
-    "deprecated": true
-  },
-  {
     "id": 2381,
     "platform_framework": [
       "Vue(PC)",
@@ -368,6 +351,23 @@
     "field_desc_zh": "表头吸顶。使用该功能，需要非常注意表格是相对于哪一个父元素进行滚动。值为 `true`，表示相对于整个窗口吸顶。如果表格滚动的父元素不是整个窗口，请通过 `headerAffixedTop.container` 调整吸顶的位置。基于 Affix 组件开发，透传全部 Affix 组件属性",
     "field_desc_en": "affix header to viewport top",
     "custom_field_type": "boolean | Partial<AffixProps>"
+  },
+  {
+    "id": 2382,
+    "platform_framework": [
+      "Vue(PC)",
+      "React(PC)"
+    ],
+    "component": "BaseTable",
+    "field_category": "Props",
+    "field_name": "headerAffixProps",
+    "field_type": [
+      "Object"
+    ],
+    "field_desc_zh": "请更为使用 `headerAffixedTop`。表头吸顶基于 Affix 组件开发，透传全部 Affix 组件属性",
+    "field_desc_en": "affix props",
+    "custom_field_type": "Partial<AffixProps>【import { AffixProps } from '@Affix'】",
+    "deprecated": true
   },
   {
     "id": 329,
@@ -496,8 +496,10 @@
   {
     "id": 1779355008,
     "platform_framework": [
-      "Vue(Mobile)",
-      "React(Mobile)"
+      "Miniprogram",
+      "React(Mobile)",
+      "UniApp",
+      "Vue(Mobile)"
     ],
     "component": "BaseTable",
     "field_category": "Props",
@@ -604,8 +606,8 @@
   {
     "id": 1779870947,
     "platform_framework": [
-      "Vue(Mobile)",
-      "React(Mobile)"
+      "React(Mobile)",
+      "Vue(Mobile)"
     ],
     "component": "BaseTable",
     "field_category": "Props",
@@ -616,6 +618,26 @@
     "field_desc_zh": "分页配置，值为空则不显示。具体 API 参考分页组件。当 `data` 数据长度超过分页大小时，会自动对本地数据 `data` 进行排序，如果不希望对于 `data` 进行排序，可以设置 `disableDataPage = true`",
     "field_desc_en": "you can use all props of pagination component with paginationProps",
     "custom_field_type": "PaginationProps【interface PaginationProps { current?: number; defaultCurrent?: number; disabled?: boolean; foldedMaxPageBtn?: number; maxPageBtn?: number; pageEllipsisMode?: 'mid' | 'both-ends'; pageSize?: number; defaultPageSize?: number; pageSizeOptions?: Array<number | { label: string; value: number }>; showFirstAndLastPageBtn?: boolean; showJumper?: boolean; showPageNumber?: boolean; showPageSize?: boolean; showPreviousAndNextBtn?: boolean; size?: 'small' | 'medium'; theme?: 'default' | 'simple'; total?: number; totalContent?: TNode; onChange?: (pageInfo: PageInfo) => void; onCurrentChange?: (current: number, pageInfo: PageInfo) => void; onPageSizeChange?: (pageSize: number, pageInfo: PageInfo) => void; }】【interface PageInfo { current: number; previous: number; pageSize: number }】",
+    "version": {
+      "Vue(Mobile)": "1.6.2",
+      "React(Mobile)": "0.23.2"
+    }
+  },
+  {
+    "id": 1797849163,
+    "platform_framework": [
+      "Miniprogram",
+      "UniApp"
+    ],
+    "component": "BaseTable",
+    "field_category": "Props",
+    "field_name": "pagination",
+    "field_type": [
+      "Object"
+    ],
+    "field_desc_zh": "分页配置，值为空则不显示。具体 API 参考分页组件。当 `data` 数据长度超过分页大小时，会自动对本地数据 `data` 进行排序，如果不希望对于 `data` 进行排序，可以设置 `disableDataPage = true`",
+    "field_desc_en": "you can use all props of pagination component with paginationProps",
+    "custom_field_type": "PaginationProps【interface PaginationProps { current?: number; defaultCurrent?: number; disabled?: boolean; foldedMaxPageBtn?: number; maxPageBtn?: number; pageEllipsisMode?: 'mid' | 'both-ends'; pageSize?: number; defaultPageSize?: number; pageSizeOptions?: Array<number | { label: string; value: number }>; showFirstAndLastPageBtn?: boolean; showJumper?: boolean; showPageNumber?: boolean; showPageSize?: boolean; showPreviousAndNextBtn?: boolean; size?: 'small' | 'medium'; theme?: 'default' | 'simple'; total?: number; totalContent?: string; onChange?: (pageInfo: PageInfo) => void; onCurrentChange?: (current: number, pageInfo: PageInfo) => void; onPageSizeChange?: (pageSize: number, pageInfo: PageInfo) => void; }】【interface PageInfo { current: number; previous: number; pageSize: number }】",
     "version": {
       "Vue(Mobile)": "1.6.2",
       "React(Mobile)": "0.23.2"
@@ -683,10 +705,12 @@
   {
     "id": 330,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "BaseTable",
     "field_category": "Props",
@@ -1009,10 +1033,12 @@
   {
     "id": 1111,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "BaseTable",
     "field_category": "Events",
@@ -1155,6 +1181,8 @@
   {
     "id": 1751043827,
     "platform_framework": [
+      "Miniprogram",
+      "UniApp",
       "Vue(Mobile)"
     ],
     "component": "BaseTable",
@@ -1226,10 +1254,12 @@
   {
     "id": 3431,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "BaseTable",
     "field_category": "Functions",

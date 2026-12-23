@@ -44,6 +44,15 @@ export default {
     type: [Boolean, null],
     default: null as TdBaseTableProps['loading'],
   },
+  /** 数据加载模式 */
+  loadingMode: {
+    type: String,
+    default: 'pull-refresh' as TdBaseTableProps['loadingMode'],
+    validator(val: TdBaseTableProps['loadingMode']): boolean {
+      if (!val) return true;
+      return ['pull-refresh', 'pagination'].includes(val);
+    },
+  },
   /** 透传加载组件全部属性 */
   loadingProps: {
     type: Object,
@@ -51,6 +60,14 @@ export default {
   /** 表格最大高度，超出后会出现滚动条。示例：100, '30%', '300'。值为数字类型，会自动加上单位 px */
   maxHeight: {
     type: [String, Number],
+  },
+  /** 分页配置，值为空则不显示。具体 API 参考分页组件。当 `data` 数据长度超过分页大小时，会自动对本地数据 `data` 进行排序，如果不希望对于 `data` 进行排序，可以设置 `disableDataPage = true` */
+  pagination: {
+    type: Object,
+  },
+  /** 行类名，泛型 T 指表格数据类型。`params.row` 表示行数据；`params.rowIndex` 表示行下标；`params.type=body`  表示类名作用于 `tbody` 中的元素；`params.type= tfoot` 表示类名作用于 `tfoot` 中的元素 */
+  rowClassName: {
+    type: [String, Object, Array, Function],
   },
   /** 唯一标识一行数据的字段名，来源于 `data` 中的字段。如果是字段嵌套多层，可以设置形如 `item.a.id` 的方法 */
   rowKey: {
@@ -97,8 +114,18 @@ export default {
     type: Function,
     default: () => ({}),
   },
+  /** 分页发生变化时触发。参数 newDataSource 表示分页后的数据。本地数据进行分页时，newDataSource 和源数据 data 会不一样。泛型 T 指表格数据类型 */
+  onPageChange: {
+    type: Function,
+    default: () => ({}),
+  },
   /** 行点击时触发，泛型 T 指表格数据类型 */
   onRowClick: {
+    type: Function,
+    default: () => ({}),
+  },
+  /** 表格内容滚动时触发 */
+  onScroll: {
     type: Function,
     default: () => ({}),
   },

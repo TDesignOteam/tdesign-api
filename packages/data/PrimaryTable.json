@@ -50,10 +50,12 @@
   {
     "id": 593,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Props",
@@ -86,6 +88,23 @@
     "support_default_value": true
   },
   {
+    "id": 1797854320,
+    "platform_framework": [
+      "Miniprogram",
+      "UniApp"
+    ],
+    "component": "PrimaryTable",
+    "field_category": "Props",
+    "field_name": "displayColumns",
+    "field_type": [
+      "Array"
+    ],
+    "field_desc_zh": "列配置功能中，当前显示的列",
+    "custom_field_type": "CheckboxGroupValue【import { CheckboxGroupValue } from '@CheckboxGroup'】",
+    "syntactic_sugar": "sync",
+    "support_default_value": true
+  },
+  {
     "id": 2349,
     "platform_framework": [
       "Vue(PC)",
@@ -114,10 +133,10 @@
   {
     "id": 2589,
     "platform_framework": [
-      "Vue(PC)",
+      "React(Mobile)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Props",
@@ -128,6 +147,22 @@
     "field_desc_zh": "拖拽排序扩展参数，具体参数见 [Sortable](https://github.com/SortableJS/Sortable)",
     "field_desc_en": "drag sort params",
     "custom_field_type": "SortableOptions"
+  },
+  {
+    "id": 1797854630,
+    "platform_framework": [
+      "Miniprogram",
+      "UniApp"
+    ],
+    "component": "PrimaryTable",
+    "field_category": "Props",
+    "field_name": "dragSortOptions",
+    "field_type": [
+      "Object"
+    ],
+    "field_desc_zh": "拖拽排序扩展参数，具体参数见 [Sortable](https://github.com/SortableJS/Sortable)",
+    "field_desc_en": "drag sort params",
+    "custom_field_type": "SortableOptions 【import { SortableOptions } from 'sortablejs'】"
   },
   {
     "id": 2937,
@@ -256,6 +291,22 @@
     "custom_field_type": "TNode<{ col: PrimaryTableCol<T>; colIndex: number }>"
   },
   {
+    "id": 1797592162,
+    "platform_framework": [
+      "Miniprogram",
+      "UniApp"
+    ],
+    "component": "PrimaryTable",
+    "field_category": "Props",
+    "field_name": "filterIcon",
+    "field_type": [
+      "TNode",
+      "String"
+    ],
+    "field_desc_zh": "自定义过滤图标",
+    "field_desc_en": "filter icon"
+  },
+  {
     "id": 2063,
     "platform_framework": [
       "Vue(PC)",
@@ -277,10 +328,12 @@
   {
     "id": 836,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Props",
@@ -316,10 +369,12 @@
   {
     "id": 2799,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Props",
@@ -354,10 +409,12 @@
   {
     "id": 3201,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Props",
@@ -406,10 +463,12 @@
   {
     "id": 337,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Props",
@@ -427,10 +486,12 @@
   {
     "id": 3209,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Props",
@@ -536,10 +597,12 @@
   {
     "id": 2197,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Events",
@@ -552,10 +615,12 @@
   {
     "id": 1270,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Events",
@@ -568,6 +633,8 @@
   {
     "id": 2353,
     "platform_framework": [
+      "Miniprogram",
+      "UniApp",
       "Vue(Mobile)",
       "Vue(PC)"
     ],
@@ -608,10 +675,12 @@
   {
     "id": 1447,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Events",
@@ -624,10 +693,10 @@
   {
     "id": 2492,
     "platform_framework": [
-      "Vue(PC)",
+      "React(Mobile)",
       "React(PC)",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Events",
@@ -637,13 +706,27 @@
     "event_input": "(value: CheckboxGroupValue)【import { CheckboxGroupValue } from '@Checkbox'】"
   },
   {
+    "id": 1797853858,
+    "platform_framework": [
+      "Miniprogram",
+      "UniApp"
+    ],
+    "component": "PrimaryTable",
+    "field_category": "Events",
+    "field_name": "displayColumnsChange",
+    "field_type": [],
+    "field_desc_zh": "确认列配置时触发",
+    "event_input": "(value: CheckboxGroupValue)【import { CheckboxGroupValue } from '@CheckboxGroup'】"
+  },
+  {
     "id": 1496,
     "platform_framework": [
-      "Vue(PC)",
-      "React(PC)",
-      "Vue(Mobile)",
+      "Miniprogram",
       "React(Mobile)",
-      "Miniprogram"
+      "React(PC)",
+      "UniApp",
+      "Vue(Mobile)",
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Events",
@@ -672,10 +755,12 @@
   {
     "id": 829,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Events",
@@ -716,10 +801,12 @@
   {
     "id": 338,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Events",
@@ -732,10 +819,12 @@
   {
     "id": 339,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Events",
@@ -819,10 +908,12 @@
   {
     "id": 596,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "Extends",
@@ -832,10 +923,12 @@
   {
     "id": 595,
     "platform_framework": [
-      "Vue(PC)",
+      "Miniprogram",
+      "React(Mobile)",
       "React(PC)",
+      "UniApp",
       "Vue(Mobile)",
-      "React(Mobile)"
+      "Vue(PC)"
     ],
     "component": "PrimaryTable",
     "field_category": "<T>",
