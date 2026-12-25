@@ -1,12 +1,12 @@
 # 组件 zIndex 规范
 
-层级相关组件在 CSS 中提供预设默认 `zIndex`，一般业务无需关心；复杂场景通过 `zIndex` API 自行控制层级关系，并参考下表的建议范围。
+层级组件在 CSS 中预设默认 `zIndex`；复杂场景通过 `zIndex` API 自行控制，参考下表建议范围。
 
-> 下表「组件默认 zIndex」为 **CSS 预设默认值 / 源数据字段描述中的默认值**，不等于所有端 `packages/data` 中的 `field_default_value`。PC / H5 端 `zIndex` 的 `field_default_value` 通常为 `undefined`，默认值写在样式中（PC 端与移动端均通过 `@z-index-*` 变量统一管理各组件层级），并在 `field_desc_zh` 中说明（如「Web 侧样式默认为 2500，移动端样式默认 1500，小程序样式默认为 11500」）；小程序 / UniApp 端部分组件（Dialog、Drawer、Overlay、Message）直接填写数值，其余仍写在字段描述中；`Guide` 全端 `field_default_value` 为 `999999`。核对时按目标端区分来源。
+> 表中「组件默认 zIndex」为 **CSS 预设值 / 字段描述中的默认值**，不等于所有端 `field_default_value`：PC / H5 端通常无 `field_default_value`（写在样式 `@z-index-*` 中、`field_desc_zh` 说明），小程序 / UniApp 端仅 Dialog、Drawer、Overlay、Message 等直接填数值，`Guide` 全端为 `999999`。按目标端区分来源。
 
 ## PC 端
 
-下表「组件默认 zIndex」为 PC 端样式中的 CSS 预设变量（`@z-index-*`），需与 `packages/data` 的 `field_default_value` / `field_desc_zh` 区分核对：PC 端 `zIndex` 的 `field_default_value` 通常为 `undefined`，默认值写在样式中并在字段描述里说明；`MessageOptions.json` / `NotificationOptions.json` / `Guide.json` 则直接填写数值。
+Web 侧数值为 `@z-index-*` 预设值；`MessageOptions.json`、`NotificationOptions.json`、`Guide.json` 直接填 `field_default_value`。
 
 | 组件 | 建议 zIndex 范围 | 组件默认 zIndex（CSS / 源数据） |
 | --- | --- | --- |
@@ -25,13 +25,13 @@
 
 层级关系：BackTop < Affix < Drawer < Dialog < ImageViewer < Loading < Popup < Tooltip < Message = Notification < Dragging < Guide。
 
-> PC 端与移动端现已分开规划；移动端 Toast 见下表。BackTop、Tooltip、Notification 组件本体在 `packages/data` 中暂无 `zIndex` API 记录（历史存量，不强制补）；Navbar、TabBar、Watermark 等层级相关组件也提供 `zIndex`，核对时以对应组件记录为准。
+> PC 与移动端分开规划，移动端 Toast 见下表。BackTop、Tooltip、Notification 暂无 `zIndex` API（历史存量，不强制补）；Navbar、TabBar、Watermark 也提供 `zIndex`，以对应记录为准。
 
-Popup / Drawer / Dialog 可尝试使用相同 `zIndex` 处理三者关系：先发生先显示，后发生后显示，相同层级使用 1500。
+Popup / Drawer / Dialog 可用相同 `zIndex` 1500 实现「后发生者在上」。
 
 ## 移动端（vue-mobile）
 
-下表「组件默认 zIndex」为移动端样式中的 CSS 预设变量（`@z-index-*`），需与 `packages/data` 的 `field_default_value` / `field_desc_zh` 区分核对：Web / H5 端 `zIndex` 通常没有 `field_default_value`，默认值写在 CSS 中并在字段描述里说明，小程序 / UniApp 端部分组件则直接填写数值。
+数值为 `@z-index-*` 预设值；Web / H5 端通常无 `field_default_value`，小程序 / UniApp 端部分组件直接填数值。
 
 | 组件 | 建议 zIndex 范围 | 组件默认 zIndex（CSS / 源数据） |
 | --- | --- | --- |
@@ -49,11 +49,11 @@ Popup / Drawer / Dialog 可尝试使用相同 `zIndex` 处理三者关系：先�
 
 层级关系：ImageViewer = Overlay < Popup = Popover = Dialog = Drawer < DropdownMenu < Toast < Loading < Message < Guide。
 
-> `ImageViewer`、`Popover`、`Loading`、`Toast` 在 `packages/data` 中暂无移动端 `zIndex` API 记录，上表数值仅来自 CSS 预设变量，不要求为历史存量组件补齐 API。
+> `ImageViewer`、`Popover`、`Loading`、`Toast` 暂无移动端 `zIndex` API 记录，数值仅来自 CSS 预设变量，不要求补齐。
 
 ## 小程序
 
-小程序原生 Tabbar 权重为 9999，因此所有组件权重在移动端基础上 + 10000（如 Overlay 1000 → 11000、Popup/Dialog/Drawer 1500 → 11500、DropdownMenu 1600 → 11600、Toast 2000 → 12000、Message 5000 → 15000）。下表数值对应 CSS 预设值或 `packages/data` 小程序 / UniApp 记录中的 `field_desc_zh` / `field_default_value`（部分组件填在 `field_default_value`，如 Dialog / Drawer = 11500、Message = 15000、Overlay = 11000；其余写在字段描述中）。`Guide.json` 为特例，全端 `field_default_value` 均为 999999，不按 +10000 换算。
+原生 Tabbar 权重 9999，故组件在移动端基础上 + 10000（Overlay → 11000、Popup/Dialog/Drawer → 11500、DropdownMenu → 11600、Toast → 12000、Message → 15000）。数值来自 CSS 预设值或 `packages/data` 的 `field_desc_zh` / `field_default_value`（Dialog / Drawer = 11500、Message = 15000、Overlay = 11000 填在 `field_default_value`，其余在字段描述中）。`Guide.json` 例外：全端 `field_default_value` = 999999，不换算。
 
 | 组件 | 建议 zIndex 范围 | 组件默认 zIndex（CSS / 源数据） |
 | --- | --- | --- |
@@ -67,10 +67,9 @@ Popup / Drawer / Dialog 可尝试使用相同 `zIndex` 处理三者关系：先�
 
 ## 评审要点
 
-- 新增层级类组件应提供 `zIndex` API，默认值按上表对应端核对：PC 端与移动端均以组件库样式中的 `@z-index-*` 变量为准，小程序 / UniApp 端以移动端数值 + 10000 为基准并核对 `packages/data` 记录；区分「CSS 预设默认值」与「源数据 `field_default_value`」；历史存量组件（如 `BackTop`、`Tooltip`、`Toast`、`Notification`）暂无 `zIndex` API，不要求破坏性补齐。
-- 若同一组件在不同端默认值不同，按目标端分别核对，不要强求一致。
-- 默认值没有绝对正解，业务侧可按需覆盖；发现需求冲突时不要强制修改默认值，优先检查是否支持 `zIndex` API。
-- 源数据核对可参考 `packages/data/` 中对应组件的 `zIndex` 记录（如 `Popup.json`、`Dialog.json`、`Drawer.json`、`Overlay.json`、`Message.json`、`MessageOptions.json`）。
+- 新增层级组件须提供 `zIndex`：PC / 移动端以 `@z-index-*` 为准，小程序 / UniApp 以移动端 + 10000 为基准并核对 `packages/data`；区分 CSS 预设值与 `field_default_value`；历史存量不要求补齐。
+- 各端默认值可不同，按目标端核对；无绝对正解，冲突时优先检查是否提供 `zIndex` API，不强制改默认值。
+- 源数据参考 `Popup.json`、`Dialog.json`、`Drawer.json`、`Overlay.json`、`Message.json`、`MessageOptions.json`。
 
 ## 参考文档
 
