@@ -235,6 +235,22 @@
     "field_desc_zh": "双游标滑块"
   },
   {
+    "id": 1797847875,
+    "platform_framework": [
+      "Vue(PC)",
+      "React(PC)"
+    ],
+    "component": "Slider",
+    "field_category": "Props",
+    "field_name": "rangeDraggable",
+    "field_type": [
+      "Boolean"
+    ],
+    "field_default_value": "false",
+    "field_desc_zh": "双游标模式下是否允许拖动选中区间，保持区间长度不变",
+    "field_desc_en": "Allow dragging the selected range without changing its length. Only applies when `range` is enabled"
+  },
+  {
     "id": 1435,
     "platform_framework": [
       "Vue(Mobile)",

@@ -15591,6 +15591,13 @@
               "default": "false"
             },
             {
+              "name": "range-draggable",
+              "description": "Allow dragging the selected range without changing its length. Only applies when `range` is enabled\n\n双游标模式下是否允许拖动选中区间，保持区间长度不变",
+              "doc-url": "https://tdesign.tencent.com/vue/components/slider?tab=api#slider-props",
+              "type": "boolean",
+              "default": "false"
+            },
+            {
               "name": "show-step",
               "description": "控制步长刻度值显示",
               "doc-url": "https://tdesign.tencent.com/vue/components/slider?tab=api#slider-props",
