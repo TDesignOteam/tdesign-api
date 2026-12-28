@@ -27,7 +27,7 @@ catalog:
   "@typescript-eslint/parser": "^8.65.0"
   "@vitejs/plugin-vue": "^6.1.2"
   autoprefixer: "^10.7.1"
-  axios: "^1.21.1"
+  axios: "^1.23.0"
   chalk: "^6.0.1"
   codemirror: "^6.0.2"
   cross-env: "^10.1.0"
