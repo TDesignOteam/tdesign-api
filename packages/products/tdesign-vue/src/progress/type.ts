@@ -29,6 +29,7 @@ export interface TdProgressProps {
   size?: string | number;
   /**
    * 进度条状态
+   * @default ''
    */
   status?: ProgressStatus;
   /**

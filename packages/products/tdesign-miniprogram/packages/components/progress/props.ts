@@ -29,6 +29,7 @@ const props: TdProgressProps = {
   /** 进度条状态 */
   status: {
     type: String,
+    value: '',
   },
   /** 进度条线宽，默认单位 `px` */
   strokeWidth: {
