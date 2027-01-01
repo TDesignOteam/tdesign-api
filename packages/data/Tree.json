@@ -507,6 +507,25 @@
     "custom_field_type": "TScroll"
   },
   {
+    "id": 1798787889,
+    "platform_framework": [
+      "Vue(PC)",
+      "React(PC)"
+    ],
+    "component": "Tree",
+    "field_category": "Props",
+    "field_name": "title",
+    "field_type": [
+      "String",
+      "Boolean",
+      "TNode"
+    ],
+    "field_default_value": "true",
+    "field_desc_zh": "节点文本的原生 title 属性。值为 `false` 时不设置原生 title 属性，值为 `true` 时使用节点 label，值为字符串时直接使用该字符串，值为函数时使用函数返回值，函数接收 `(h, node)`",
+    "field_desc_en": "Native title attribute of node label. `false` disables the native title, `true` uses node label, a string uses the given string, and a function receives `(h, node)` and returns the title string",
+    "custom_field_type": "string | boolean | TNode<TreeNodeModel<T>>"
+  },
+  {
     "id": 535,
     "platform_framework": [
       "Vue(PC)",

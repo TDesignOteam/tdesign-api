@@ -24,6 +24,7 @@ export const treeDefaultProps: TdTreeProps = {
   label: true,
   lazy: true,
   line: false,
+  title: true,
   transition: true,
   defaultValue: [],
   valueMode: 'onlyLeaf',
