@@ -8732,6 +8732,10 @@
     "type": "event",
     "description": "trigger on content scroll\n\n滚动事件\n\n[docs](https://tdesign.tencent.com/vue/components/tree?tab=api#tree-events)"
   },
+  "t-tree/title": {
+    "type": "String|Boolean|TNode",
+    "description": "Native title attribute of node label. `false` disables the native title, `true` uses node label, a string uses the given string, and a function receives `(h, node)` and returns the title string\n\n节点文本的原生 title 属性。值为 `false` 时不设置原生 title 属性，值为 `true` 时使用节点 label，值为字符串时直接使用该字符串，值为函数时使用函数返回值，函数接收 `(h, node)`\n\ndefault: true\n\n[docs](https://tdesign.tencent.com/vue/components/tree?tab=api#tree-props)"
+  },
   "t-tree/transition": {
     "type": "Boolean",
     "description": "节点展开折叠时是否使用过渡动画\n\ndefault: true\n\n[docs](https://tdesign.tencent.com/vue/components/tree?tab=api#tree-props)"
