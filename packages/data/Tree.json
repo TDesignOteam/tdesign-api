@@ -507,6 +507,23 @@
     "custom_field_type": "TScroll"
   },
   {
+    "id": 1798787889,
+    "platform_framework": [
+      "Vue(PC)",
+      "React(PC)"
+    ],
+    "component": "Tree",
+    "field_category": "Props",
+    "field_name": "title",
+    "field_type": [
+      "String",
+      "Boolean"
+    ],
+    "field_default_value": "true",
+    "field_desc_zh": "节点文本的 title 属性。值为 `false` 时不设置原生 title 属性，值为 `true` 时使用节点 label，值为字符串时直接使用该字符串",
+    "field_desc_en": "Native title attribute of node label. `false` disables the native title, `true` uses node label, and a string uses the given string directly"
+  },
+  {
     "id": 535,
     "platform_framework": [
       "Vue(PC)",

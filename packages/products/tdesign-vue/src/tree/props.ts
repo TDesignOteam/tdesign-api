@@ -126,6 +126,11 @@ export default {
   scroll: {
     type: Object as PropType<TdTreeProps['scroll']>,
   },
+  /** 节点文本的 title 属性。值为 `false` 时不设置原生 title 属性，值为 `true` 时使用节点 label，值为字符串时直接使用该字符串 */
+  title: {
+    type: [String, Boolean] as PropType<TdTreeProps['title']>,
+    default: true,
+  },
   /** 节点展开折叠时是否使用过渡动画 */
   transition: {
     type: Boolean,

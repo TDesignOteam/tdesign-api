@@ -40,6 +40,7 @@ load | Function | - | Typescript: `(node: TreeNodeModel<T>) => Promise<Array<T>>
 maxHeight | String / Number | - | The max height of tree. Scrollbar will appear after the content is overflow. Examples: 100, '30%', '300'.  | N
 operations | TElement | - | Typescript: `TNode<TreeNodeModel<T>>`. [see more ts definition](https://github.com/Tencent/tdesign-react/blob/develop/packages/components/common.ts) | N
 scroll | Object | - | lazy load and virtual scroll. Typescript: `TScroll`. [see more ts definition](https://github.com/Tencent/tdesign-react/blob/develop/packages/components/common.ts) | N
+title | String / Boolean | true | Native title attribute of node label. `false` disables the native title, `true` uses node label, and a string uses the given string directly | N
 transition | Boolean | true | \- | N
 value | Array | [] | Typescript: `Array<TreeNodeValue>` `type TreeNodeValue = string \| number \| bigint`. [see more ts definition](https://github.com/Tencent/tdesign-react/blob/develop/packages/components/tree/type.ts) | N
 defaultValue | Array | [] | uncontrolled property. Typescript: `Array<TreeNodeValue>` `type TreeNodeValue = string \| number \| bigint`. [see more ts definition](https://github.com/Tencent/tdesign-react/blob/develop/packages/components/tree/type.ts) | N
